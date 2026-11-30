@@ -1,0 +1,55 @@
+import type { Metadata } from 'next';
+import type { Lang } from '../../../lib/site';
+import { pageMeta } from '../../../lib/meta';
+import { listCategoriesWithCounts, listPublicBlogs } from '../../../lib/blog-store';
+import BlogsExplorer from '../../../components/blogs/BlogsExplorer';
+import PageBanner from '../../../components/PageBanner';
+import SectionWave from '../../../components/SectionWave';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMeta(lang === 'en' ? 'en' : 'hi', 'blogs');
+}
+
+export default async function BlogsPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang: rawLang } = await params;
+  const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
+  const hi = lang === 'hi';
+
+  const [initialData, categories] = await Promise.all([
+    listPublicBlogs({ page: 1, limit: 6 }),
+    listCategoriesWithCounts(),
+  ]);
+
+  return (
+    <>
+      <PageBanner
+        lang={lang}
+        crumbLabel={hi ? 'विचार एवं ब्लॉग' : 'Blogs'}
+        tag={hi ? 'विचार, विकास एवं जनसंपर्क' : 'Thoughts & Public Affairs'}
+        title={hi ? 'विचार एवं ब्लॉग' : 'Thoughts & Blogs'}
+        subtitle={
+          hi
+            ? 'जनसेवा, विकास, जनसंपर्क और जनहित से जुड़े विचार एवं लेख'
+            : 'Articles and reflections on public service, development, outreach and public welfare'
+        }
+        imageSrc="/assets/img/g/g14.jpg"
+        imageAlt={hi ? 'संगठन बैठक एवं विचार-विमर्श' : 'Organisation meeting and dialogue'}
+      />
+
+      <SectionWave fromBg="#081621" toBg="#ffffff" darkStroke overlay />
+
+      <section className="blog-list-section">
+        <BlogsExplorer
+          initialItems={initialData.items}
+          initialFeatured={initialData.featured}
+          initialHasMore={initialData.hasMore}
+          initialCategories={categories}
+          lang={lang}
+        />
+      </section>
+    </>
+  );
+}
