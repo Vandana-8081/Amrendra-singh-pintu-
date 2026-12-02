@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '../../../lib/meta';
 import ContactForms from '../../../components/Forms';
-import SectionWave from '../../../components/SectionWave';
-import { PHONE_DISPLAY, PHONE_TEL, EMAIL, FB, X, IG, WA, NAME, type Lang } from '../../../lib/site';
+import { EMAIL, FB, X, IG, NAME, type Lang } from '../../../lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -55,7 +54,6 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
 
       </section>
 
-      <SectionWave fromBg="#081621" toBg="#F8F4ED" darkStroke overlay />
 
       <section id="contact-main" className="contact-main-section">
         <div className="contact-container">
@@ -85,24 +83,6 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
                     <small>{t('ईमेल', 'Email')}</small>
                     <a href={`mailto:${EMAIL}`} className="contact-channel-link">
                       <span>{EMAIL}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M7 17 17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="contact-channel-row">
-                  <div className="contact-channel-badge" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </div>
-                  <div className="contact-channel-body">
-                    <small>{t('फ़ोन / WhatsApp', 'Phone / WhatsApp')}</small>
-                    <a href={`tel:${PHONE_TEL}`} className="contact-channel-link">
-                      <span>{PHONE_DISPLAY}</span>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M7 17 17 7" />
                         <path d="M7 7h10v10" />
@@ -154,11 +134,7 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
                           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                         </svg>
                       </a>
-                      <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="contact-social-btn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                        </svg>
-                      </a>
+
                     </div>
                   </div>
                 </div>

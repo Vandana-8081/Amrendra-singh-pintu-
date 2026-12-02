@@ -3,7 +3,6 @@ import type { Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import { VisionCards } from '../../../components/Blocks';
 import PageBanner from '../../../components/PageBanner';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -26,7 +25,6 @@ export default async function Vision({ params }: { params: Promise<{ lang: strin
         imageSrc="/assets/img/g/g15.jpg"
         imageAlt={t('जनसभा एवं संकल्प', 'Public gathering and resolve')}
       />
-      <SectionWave fromBg="#081621" toBg="#ffffff" darkStroke overlay />
       <section><div className="wrap"><div className="grid3"><VisionCards lang={lang} n={6} /></div>
       </div></section>
     </>

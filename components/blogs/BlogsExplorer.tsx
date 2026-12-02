@@ -1,8 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import type { BlogCategory, BlogPost } from '../../lib/blog-types';
-import { path, type Lang } from '../../lib/site';
+import type { Lang } from '../../lib/site';
 import BlogFilters from './BlogFilters';
 import FeaturedBlog from './FeaturedBlog';
 import BlogCard from './BlogCard';
@@ -30,6 +29,7 @@ export default function BlogsExplorer({
   const [loading, setLoading] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   async function fetchBlogs(nextCat: string, nextQ: string, nextPage: number, append: boolean): Promise<void> {
     if (append) setLoadingMore(true);
@@ -81,10 +81,36 @@ export default function BlogsExplorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, searchQuery]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>('.zen-reveal'));
+    if (nodes.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+    const rafId = requestAnimationFrame(() => {
+      nodes.forEach((n) => io.observe(n));
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+    };
+  }, [items, featured, loading]);
+
   const showEmpty = !loading && !error && !featured && items.length === 0;
 
   return (
-    <div className="wrap blog-explorer">
+    <div ref={rootRef} className="wrap blog-explorer">
       <BlogFilters
         categories={initialCategories}
         activeCategory={category}
@@ -132,8 +158,8 @@ export default function BlogsExplorer({
             </p>
           </div>
           <div className="blog-grid">
-            {items.map((post) => (
-              <BlogCard key={post.id} post={post} lang={lang} />
+            {items.map((post, idx) => (
+              <BlogCard key={post.id} post={post} lang={lang} index={idx} />
             ))}
           </div>
         </section>
@@ -178,18 +204,6 @@ export default function BlogsExplorer({
         </div>
       ) : null}
 
-      <aside className="blog-public-cta" aria-labelledby="blog-public-cta-title">
-        <div className="blog-public-cta-copy">
-          <h2 id="blog-public-cta-title">
-            {hi ? 'जनता की समस्याओं और सुझावों से जुड़े रहें' : 'Stay connected with public issues and suggestions'}
-          </h2>
-          <p>{hi ? 'आपकी बात हमारे लिए महत्वपूर्ण है।' : 'Your voice matters to us.'}</p>
-        </div>
-        <Link href={path(lang, 'contact')} className="blog-public-cta-btn">
-          <span>{hi ? 'अपनी समस्या साझा करें' : 'Share your concern'}</span>
-          <span aria-hidden="true">→</span>
-        </Link>
-      </aside>
     </div>
   );
 }

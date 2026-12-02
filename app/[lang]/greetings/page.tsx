@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import ECard from '../../../components/ECard';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -32,7 +31,6 @@ export default async function Greetings({ params }: { params: Promise<{ lang: st
         </div>
       </header>
 
-      <SectionWave fromBg="#fbfaf7" toBg="#ffffff" flip />
 
       <div className="ecard-container ecard-body">
         <ECard lang={lang} />

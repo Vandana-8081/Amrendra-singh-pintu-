@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { G, path, type Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import { PhotoCard } from '../../../components/Blocks';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -88,22 +87,18 @@ export default async function Seva({ params }: { params: Promise<{ lang: string 
   return (
     <div className="jsv-page">
       <section className="jsv-hero">
-        <img src="/assets/img/g/g25.jpg" alt={t('जनसेवा अभियान', 'Janseva Drive')} fetchPriority="high" />
+        <picture className="jsv-hero-art" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet="/assets/img/banner/public%20mobile%20banner.png" />
+          <img src="/assets/img/banner/public%20desk%20banner.png" alt="" fetchPriority="high" />
+        </picture>
         <div className="jsv-hero-overlay" aria-hidden="true" />
         <div className="wrap jsv-hero-inner">
           <div className="jsv-hero-copy">
-            <h1>{t('जनसेवा एवं जनजीवन', 'Janseva')}</h1>
-            <p>
-              {t(
-                'संकट के समय सहायता, स्वास्थ्य शिविर, कन्या विवाह, पेंशन, आवास, गौसेवा और ग्राम विकास — ज़रूरत पड़ने पर जनमानस के साथ खड़े रहने का निरंतर सफ़र।',
-                'A continuing journey of standing with people when support is needed—spanning relief, healthcare, welfare schemes and village development.'
-              )}
-            </p>
+            <h1>{hi ? <>जनसेवा एवं<br />जनजीवन</> : <>Public<br />Service</>}</h1>
           </div>
         </div>
       </section>
 
-      <SectionWave fromBg="#081621" toBg="#fbfaf7" darkStroke overlay />
 
       <section id="scale" className="jsv-scale">
         <div className="wrap jsv-scale-grid">
@@ -197,7 +192,6 @@ export default async function Seva({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <SectionWave fromBg="#081621" toBg="#f0e9de" flip darkStroke overlay />
 
       <section id="visuals" className="jsv-visuals">
         <div className="wrap slider">

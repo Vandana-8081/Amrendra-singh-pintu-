@@ -96,6 +96,14 @@ export async function getAllPublishedSlugs(): Promise<string[]> {
   return db.posts.filter((p) => isPostPubliclyVisible(p, now)).map((p) => p.slug);
 }
 
+export async function getAllPublicBlogs(): Promise<BlogPost[]> {
+  const db = await ensureDbFile();
+  const now = Date.now();
+  return db.posts
+    .filter((post) => isPostPubliclyVisible(post, now))
+    .sort((a, b) => effectiveDateMs(b) - effectiveDateMs(a));
+}
+
 export async function getPublicBlogBySlug(slug: string): Promise<{ post: BlogPost; related: BlogPost[] } | null> {
   const db = await ensureDbFile();
   const now = Date.now();

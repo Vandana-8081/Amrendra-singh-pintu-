@@ -45,19 +45,34 @@ export default function RecordCounterBand({ lang }: { lang: Lang }) {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const [counts, setCounts] = useState<number[]>(() => items.map(() => 0));
-  const startedRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+  const activeRef = useRef(false);
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
 
-    const runAnimation = () => {
-      if (startedRef.current) return;
-      startedRef.current = true;
+    const targets = [5000, 2500, 50];
+    const reduce =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const duration = 1400;
+    const stopAnimation = () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+
+    const runAnimation = () => {
+      stopAnimation();
+      if (reduce) {
+        setCounts(targets);
+        return;
+      }
+
+      const duration = 1600;
       const startTime = performance.now();
-      const targets = items.map((it) => it.target);
 
       const step = (now: number) => {
         const elapsed = now - startTime;
@@ -65,28 +80,37 @@ export default function RecordCounterBand({ lang }: { lang: Lang }) {
         const eased = 1 - Math.pow(1 - raw, 3);
         setCounts(targets.map((val) => Math.round(val * eased)));
         if (raw < 1) {
-          requestAnimationFrame(step);
+          rafRef.current = requestAnimationFrame(step);
         } else {
           setCounts(targets);
+          rafRef.current = null;
         }
       };
 
-      requestAnimationFrame(step);
+      setCounts([0, 0, 0]);
+      rafRef.current = requestAnimationFrame(step);
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible && !activeRef.current) {
+          activeRef.current = true;
           runAnimation();
-          observer.disconnect();
+        } else if (!isVisible && activeRef.current) {
+          activeRef.current = false;
+          stopAnimation();
+          setCounts([0, 0, 0]);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.25, rootMargin: '0px 0px -40px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      stopAnimation();
+      observer.disconnect();
+    };
   }, []);
 
   return (

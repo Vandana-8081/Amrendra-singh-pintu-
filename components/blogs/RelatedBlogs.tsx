@@ -12,8 +12,8 @@ export default function RelatedBlogs({ posts, lang }: { posts: BlogPost[]; lang:
           {hi ? 'अन्य संबंधित लेख' : 'Related Articles'}
         </h2>
         <div className="blog-grid">
-          {posts.map((p) => (
-            <BlogCard key={p.id} post={p} lang={lang} />
+          {posts.slice(0, 3).map((p, idx) => (
+            <BlogCard key={p.id} post={p} lang={lang} index={idx} />
           ))}
         </div>
       </div>

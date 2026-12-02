@@ -3,7 +3,6 @@ import type { Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import { NewsCards } from '../../../components/Blocks';
 import PageBanner from '../../../components/PageBanner';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -26,7 +25,6 @@ export default async function News({ params }: { params: Promise<{ lang: string 
         imageSrc="/assets/img/g/g24.jpg"
         imageAlt={t('सम्मान समारोह एवं मीडिया कवरेज', 'Felicitation programme and media coverage')}
       />
-      <SectionWave fromBg="#081621" toBg="#ffffff" darkStroke overlay />
       <section><div className="wrap"><div style={{ display: 'grid', gap: 22 }}><NewsCards lang={lang} /></div>
         <p className="note" style={{ marginTop: 24 }}>{t('और समाचार जुड़ते रहेंगे। अपने पास की कटिंग भेजने के लिए संपर्क करें।', 'More coverage will be added. Contact us to send clippings.')}</p></div></section>
     </>

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import IdealsGrid from '../../../components/IdealsGrid';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -61,7 +60,6 @@ export default async function IdealsPage({ params }: { params: Promise<{ lang: s
         </div>
       </section>
 
-      <SectionWave fromBg="#fbfaf7" toBg="#ffffff" />
 
       <IdealsGrid lang={lang} />
     </div>

@@ -9,6 +9,9 @@ interface PageBannerProps {
   imageSrc: string;
   imageAlt: string;
   tag?: string;
+  mobileImageSrc?: string;
+  artworkOnly?: boolean;
+  fitImageHeight?: boolean;
 }
 
 export default function PageBanner({
@@ -18,19 +21,20 @@ export default function PageBanner({
   crumbLabel,
   imageSrc,
   imageAlt,
+  mobileImageSrc,
+  artworkOnly = false,
+  fitImageHeight = false,
 }: PageBannerProps) {
   const hi = lang === 'hi';
 
   return (
-    <header className="pg-banner">
-      <img
-        src={imageSrc}
-        alt={imageAlt}
-        className="pg-banner-bg"
-        fetchPriority="high"
-      />
-      <div className="pg-banner-overlay" aria-hidden="true" />
-      <div className="pg-banner-glow" aria-hidden="true" />
+    <header className={`pg-banner${artworkOnly ? ' pg-banner-art-only' : ''}${fitImageHeight ? ' pg-banner-fit-image' : ''}`}>
+      <picture className={artworkOnly ? 'pg-banner-picture' : undefined}>
+        {mobileImageSrc ? <source media="(max-width: 767px)" srcSet={mobileImageSrc} /> : null}
+        <img src={imageSrc} alt={imageAlt} className="pg-banner-bg" fetchPriority="high" />
+      </picture>
+      {!artworkOnly ? <div className="pg-banner-overlay" aria-hidden="true" /> : null}
+      {!artworkOnly ? <div className="pg-banner-glow" aria-hidden="true" /> : null}
 
       <div className="wrap pg-banner-inner">
         <nav className="pg-banner-crumbs" aria-label={hi ? 'ब्रेडक्रम्ब' : 'Breadcrumb'}>
@@ -45,7 +49,7 @@ export default function PageBanner({
           </ol>
         </nav>
 
-        <div className="pg-banner-copy">
+        <div className={artworkOnly ? 'sr-only' : 'pg-banner-copy'}>
           <h1>{title}</h1>
           <p className="pg-banner-sub">{subtitle}</p>
         </div>

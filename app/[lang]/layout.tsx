@@ -4,8 +4,8 @@ import './../globals.css';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import Behaviors from '../../components/Behaviors';
-import Assistant from '../../components/Assistant';
-import { LANGS, SITE_URL, EMAIL, PHONE_TEL, FB, X, IG, type Lang } from '../../lib/site';
+import AssistantWidget from '../../components/AssistantWidget';
+import { LANGS, SITE_URL, EMAIL, FB, X, IG, type Lang } from '../../lib/site';
 
 export const dynamicParams = false;
 export function generateStaticParams(): Array<{ lang: Lang }> {
@@ -25,7 +25,6 @@ const jsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/assets/img/portrait-formal.jpg`,
   email: `mailto:${EMAIL}`,
-  telephone: PHONE_TEL,
   sameAs: [FB, X, IG],
 };
 
@@ -43,7 +42,7 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karma:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
@@ -51,7 +50,7 @@ export default async function RootLayout({
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />
-        <Assistant lang={lang} />
+        <AssistantWidget lang={lang} />
         <Behaviors />
       </body>
     </html>

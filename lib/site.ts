@@ -77,9 +77,6 @@ export type VisionItem = readonly [
 
 // All site content lives here. Edit this file to change text, gallery order/captions, news and timeline.
 export const SITE_URL = 'https://amrendrasingh.in'; // CONFIRM the real domain
-export const PHONE_DISPLAY = '+91 99359 19293';
-export const PHONE_TEL = '+919935919293';
-export const WA = '919473699999';
 export const EMAIL = '45pintusingh@yahoo.com';
 export const FB = 'https://www.facebook.com/45pintusingh';
 export const X = 'https://x.com/45pintusingh';

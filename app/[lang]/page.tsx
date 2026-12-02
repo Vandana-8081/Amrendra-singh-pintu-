@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { G, NAME, path, idx, tr, UPDATES, FB, IG, EMAIL, type Lang } from '../../lib/site';
 import { pageMeta } from '../../lib/meta';
 import { MeetingsSection } from '../../components/Blocks';
-import Videos from '../../components/Videos';
 import HomeJourneyTimeline from '../../components/HomeJourneyTimeline';
 import RecordCounterBand from '../../components/RecordCounterBand';
 import SectionWave from '../../components/SectionWave';
+import HomeHeroSlider from '../../components/HomeHeroSlider';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -21,10 +21,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const publicPhotos = G.filter((g) => ['g10', 'g30', 'g15', 'g32'].includes(g[0]));
   return (
     <>
-      <section className="hero-banner" aria-label="Amarendra Singh Pintu campaign banner">
-        <h1 className="sr-only">{NAME(lang)}</h1>
-        <img src="/assets/img/hero-banner.jpg" alt={NAME(lang)} width={1024} height={576} fetchPriority="high" />
-      </section>
+      <HomeHeroSlider name={NAME(lang)} lang={lang} />
 
 
       <section className="lead-profile" aria-labelledby="lead-profile-title">
@@ -39,9 +36,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <h2 id="lead-profile-title" className="lead-profile-title rv">
               {t('जनसेवा, संगठन और जनसंवाद', 'Public service, organisation and outreach')}
             </h2>
-            <p className="lead-profile-sub rv d1">
-              {t('जनसेवा से जुड़ा विश्वास, संगठन से जुड़ी प्रतिबद्धता', 'Trust rooted in public service, commitment anchored in organisation')}
-            </p>
             <div className="lead-profile-body">
               <p className="rv d1">
                 {t(
@@ -66,50 +60,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <SectionWave fromBg="#FAF7F2" toBg="#F5EFE4" />
-
-      <section className="public-presence" aria-labelledby="public-presence-title">
-        <div className="wrap public-presence-grid">
-          <div className="public-presence-copy rv">
-            <h2 id="public-presence-title">
-              {t('लोगों के बीच मौजूदगी ही सार्वजनिक पहचान', 'Presence among the people is the real ground')}
-            </h2>
-            <p className="lead">
-              {t(
-                'ग्रामसभाओं, सामाजिक कार्यक्रमों, जनसंवाद, स्थानीय बैठकों और ज़रूरतमंद परिवारों से मुलाकातों की तस्वीरें इस यात्रा का सबसे सजीव दस्तावेज़ हैं।',
-                'Photographs from gram sabhas, social programmes, public outreach, local meetings and visits with families in need form the most vivid record of this journey.'
-              )}
-            </p>
-            <p className="lead" style={{ marginTop: 14, fontSize: '0.98rem' }}>
-              {t(
-                'रक्षाबंधन नारी सम्मान समारोह, बुज़ुर्गों का सम्मान, कंबल वितरण और तीर्थयात्रा प्रस्थान जैसे आयोजनों में क्षेत्रवासियों के साथ सीधी सहभागिता और आत्मीय संवाद निरंतर जारी रहा है। हर गाँव और बूथ पर जनता के सुख-दुःख में साथ खड़े रहना ही इस जुड़ाव की असली ताकत है।',
-                'Direct participation and heartfelt dialogue with residents across Raksha Bandhan Nari Samman programmes, elders’ felicitation ceremonies, blanket distribution drives and community journeys continue to anchor this bond in every village and booth.'
-              )}
-            </p>
-            <Link className="public-presence-btn" href={`${path(lang, 'gallery')}#photos`}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect width="18" height="18" x="3" y="3" rx="2" />
-                <circle cx="9" cy="9" r="2" />
-                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-              </svg>
-              <span>{t('मीडिया', 'Media')}</span>
-            </Link>
-          </div>
-
-          <div className="public-presence-mosaic rv d1">
-            {publicPhotos.map((g) => {
-              const cap = g[4 + idx(lang)] as string;
-              return (
-                <figure key={g[0]} className="public-presence-card">
-                  <img src={`/assets/img/t/${g[0]}.jpg`} alt={cap} width={g[1]} height={g[2]} loading="lazy" />
-                </figure>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <SectionWave fromBg="#F5EFE4" toBg="#fbfaf7" flip />
+      <SectionWave fromBg="#FAF7F2" toBg="#fbfaf7" />
 
       <section id="political-journey" aria-labelledby="home-journey-title" className="about-milestones">
         <div className="wrap">
@@ -159,11 +110,50 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <SectionWave fromBg="#fbfaf7" toBg="#14213d" />
+      <SectionWave fromBg="#fbfaf7" toBg="#F5EFE4" flip />
 
-      <RecordCounterBand lang={lang} />
+      <section className="public-presence" aria-labelledby="public-presence-title">
+        <div className="wrap public-presence-grid">
+          <div className="public-presence-copy rv">
+            <h2 id="public-presence-title">
+              {t('लोगों के बीच मौजूदगी ही सार्वजनिक पहचान', 'Presence among the people is the real ground')}
+            </h2>
+            <p className="lead">
+              {t(
+                'ग्रामसभाओं, सामाजिक कार्यक्रमों, जनसंवाद, स्थानीय बैठकों और ज़रूरतमंद परिवारों से मुलाकातों की तस्वीरें इस यात्रा का सबसे सजीव दस्तावेज़ हैं।',
+                'Photographs from gram sabhas, social programmes, public outreach, local meetings and visits with families in need form the most vivid record of this journey.'
+              )}
+            </p>
+            <p className="lead" style={{ marginTop: 14, fontSize: '0.98rem' }}>
+              {t(
+                'रक्षाबंधन नारी सम्मान समारोह, बुज़ुर्गों का सम्मान, कंबल वितरण और तीर्थयात्रा प्रस्थान जैसे आयोजनों में क्षेत्रवासियों के साथ सीधी सहभागिता और आत्मीय संवाद निरंतर जारी रहा है। हर गाँव और बूथ पर जनता के सुख-दुःख में साथ खड़े रहना ही इस जुड़ाव की असली ताकत है।',
+                'Direct participation and heartfelt dialogue with residents across Raksha Bandhan Nari Samman programmes, elders’ felicitation ceremonies, blanket distribution drives and community journeys continue to anchor this bond in every village and booth.'
+              )}
+            </p>
+            <Link className="public-presence-btn" href={`${path(lang, 'gallery')}#photos`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+              </svg>
+              <span>{t('मीडिया', 'Media')}</span>
+            </Link>
+          </div>
 
-      <SectionWave fromBg="#14213d" toBg="#ffffff" flip darkStroke />
+          <div className="public-presence-mosaic rv d1">
+            {publicPhotos.map((g) => {
+              const cap = g[4 + idx(lang)] as string;
+              return (
+                <figure key={g[0]} className="public-presence-card">
+                  <img src={`/assets/img/t/${g[0]}.jpg`} alt={cap} width={g[1]} height={g[2]} loading="lazy" />
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <SectionWave fromBg="#F5EFE4" toBg="#ffffff" />
 
       <MeetingsSection lang={lang} />
 
@@ -185,35 +175,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {t('सभी अपडेट्स देखें', 'View all updates')} →
             </Link>
           </div>
-          <div className="ev-list">
-            {UPDATES.slice(0, 3).map((u) => (
-              <Link key={u.slug} className="ev-card" href={`${path(lang, 'updates')}/${u.slug}`}>
-                <div className="ev-img">
+          <div className="home-upd-grid">
+            {UPDATES.slice(0, 2).map((u) => (
+              <Link key={u.slug} className="home-upd-card" href={`${path(lang, 'updates')}/${u.slug}`}>
+                <div className="home-upd-media">
                   <img src={u.img} alt={tr(lang, u.title)} loading="lazy" />
-                  <span className="count" title={t('फ़ोटो', 'Photos')}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="7" y="3" width="14" height="14" rx="2" />
-                      <path d="M3 7v12a2 2 0 0 0 2 2h12" />
-                      <path d="m7 13 4-4 4 4 2-2 4 4" />
-                    </svg>
-                    {u.photoCount}
+                  <span className="home-upd-badge">{tr(lang, u.tag)}</span>
+                </div>
+                <div className="home-upd-body">
+                  <h3>{tr(lang, u.title)}</h3>
+                  <p className="home-upd-summary">{tr(lang, u.summary)}</p>
+                  <span className="home-upd-more">
+                    {t('आगे पढ़ें', 'Read more')} →
                   </span>
                 </div>
-                <div className="body">
-                  <div className="ev-meta">
-                    {u.featured ? <span className="tag-pill">{t('प्रमुख', 'Featured')}</span> : null}
-                    <span className="tag">{tr(lang, u.tag)}</span>
-                    <time dateTime={u.dateISO}>{tr(lang, u.date)}</time>
-                    <span>· {tr(lang, u.place)}</span>
-                  </div>
-                  <h3>{tr(lang, u.title)}</h3>
-                  <p>{tr(lang, u.summary)}</p>
-                  <span className="link-arrow">
-                    {t('पूरा पढ़ें', 'Read More')}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
+                <div className="home-upd-foot">
+                  <time dateTime={u.dateISO}>{tr(lang, u.date)}</time>
                 </div>
               </Link>
             ))}
@@ -221,13 +198,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <SectionWave fromBg="#FAF7F2" toBg="#F2ECE1" flip />
+      <SectionWave fromBg="#FAF7F2" toBg="#14213d" />
 
-      <Videos lang={lang} />
+      <RecordCounterBand lang={lang} />
 
-      <SectionWave fromBg="#F2ECE1" toBg="#ffffff" />
+      <SectionWave fromBg="#14213d" toBg="#f8f6f1" flip darkStroke />
 
-      <section><div className="wrap grid2 ecard-promo-grid">
+      <section className="ecard-promo-section"><div className="wrap grid2 ecard-promo-grid">
         <div className="ecard-promo rv">
           <div className="ecard-promo-stage">
             <div className="ecard-mock-back" aria-hidden="true" />
@@ -355,7 +332,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </div></section>
 
-      <SectionWave fromBg="#ffffff" toBg="#F2ECE1" flip />
+      <SectionWave fromBg="#f8f6f1" toBg="#F2ECE1" flip />
 
       <section className="social-updates alt" aria-labelledby="social-updates-title">
         <div className="wrap">

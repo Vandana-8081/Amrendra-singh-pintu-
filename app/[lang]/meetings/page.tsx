@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { NAME, type Lang } from '../../../lib/site';
 import { MeetingsSection } from '../../../components/Blocks';
 import PageBanner from '../../../components/PageBanner';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang: rawLang } = await params;
@@ -30,7 +29,6 @@ export default async function MeetingsPage({ params }: { params: Promise<{ lang:
         imageSrc="/assets/img/g/g01.jpg"
         imageAlt={t('सौजन्य भेंट', 'Courtesy meeting')}
       />
-      <SectionWave fromBg="#081621" toBg="#ffffff" darkStroke overlay />
       <MeetingsSection lang={lang} />
     </>
   );

@@ -11,3 +11,6 @@
 - Animations are plain CSS/JS (`components/Behaviors.jsx`, `app/globals.css`). GSAP/Swiper can replace them later.
 - SITE_URL (`https://amrendrasingh.in`) is taken from his Facebook page – confirm before launch.
 - NOTE: this project was written without network access, so `npm run build` has not been run yet.
+
+- AI assistant setup: copy `.env.example` to `.env.local`, set `GROQ_API_KEY`, and restart the app. The key stays server-side.
+- Contact email setup: set `GMAIL_USER` and `GMAIL_APP_PASSWORD` in `.env.local`; messages are sent to `CONTACT_EMAIL` (defaults to the site's office email). Restart the app after changing environment values.

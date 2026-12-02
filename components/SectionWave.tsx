@@ -19,7 +19,11 @@ export default function SectionWave({
   return (
     <div
       className={`sec-wave${flip ? ' is-flip' : ''}${overlay ? ' is-overlay' : ''}`}
-      style={{ backgroundColor: overlay ? 'transparent' : fromBg }}
+      style={{
+        background: overlay
+          ? 'transparent'
+          : `linear-gradient(to bottom, ${fromBg} 0%, ${fromBg} 45%, ${toBg} 55%, ${toBg} 100%)`,
+      }}
       aria-hidden="true"
     >
       <svg
@@ -27,6 +31,12 @@ export default function SectionWave({
         preserveAspectRatio="none"
         className="sec-wave-svg"
       >
+        {!overlay && (
+          <path
+            d="M0,0 L1440,0 L1440,34 C1260,18 1040,68 780,38 C520,8 260,8 0,44 Z"
+            fill={fromBg}
+          />
+        )}
         <path
           d="M0,44 C260,8 520,8 780,38 C1040,68 1260,18 1440,34 L1440,72 L0,72 Z"
           fill={toBg}

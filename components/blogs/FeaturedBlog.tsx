@@ -10,7 +10,7 @@ export default function FeaturedBlog({ post, lang }: { post: BlogPost; lang: Lan
   const href = `${path(lang, 'blogs')}/${post.slug}`;
   const loc = localizePost(post, lang);
   return (
-    <article className="blog-featured">
+    <article className="blog-featured zen-reveal">
       <Link href={href} className="blog-featured-media">
         {post.featuredImage ? (
           <img src={post.featuredImage} alt={loc.title} loading="eager" />

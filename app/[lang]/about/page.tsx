@@ -4,7 +4,6 @@ import { NAME, path, type Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import AboutMilestones from '../../../components/AboutMilestones';
 import JourneySteps from '../../../components/JourneySteps';
-import SectionWave from '../../../components/SectionWave';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -55,19 +54,12 @@ export default async function About({ params }: { params: Promise<{ lang: string
 
   return (
     <div className="about-ref-page">
-      <header className="about-ref-header">
+      <header className="about-ref-header about-ref-banner">
+        <picture className="about-ref-banner-art" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet="/assets/img/banner/aboutbanner%20mobile.png" />
+          <img src="/assets/img/banner/aboutbanner%20desk.png" alt="" />
+        </picture>
         <div className="wrap">
-          <nav aria-label={t('ब्रेडक्रम्ब', 'Breadcrumb')} className="about-crumbs">
-            <ol>
-              <li>
-                <Link href={path(lang, 'index')}>{t('मुख्य पृष्ठ', 'Home')}</Link>
-                <span aria-hidden="true">›</span>
-              </li>
-              <li>
-                <span aria-current="page">{t('परिचय एवं यात्रा', 'About & Journey')}</span>
-              </li>
-            </ol>
-          </nav>
 
           <div className="about-hero-grid">
             <div className="about-hero-copy">
@@ -89,8 +81,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
           </div>
         </div>
       </header>
-
-      <SectionWave fromBg="#fbfaf7" toBg="#ffffff" />
 
       <div id="biography" className="wrap about-bio-grid">
         <div className="about-bio-main">
@@ -157,8 +147,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
         </aside>
       </div>
 
-      <SectionWave fromBg="#ffffff" toBg="#f6f3ec" />
-
       <section id="journey" aria-labelledby="journey-title" className="about-journey-band">
         <div className="wrap">
           <div className="about-journey-head">
@@ -203,8 +191,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
           </div>
         </div>
       </section>
-
-      <SectionWave fromBg="#f6f3ec" toBg="#fbfaf7" flip />
 
       <AboutMilestones lang={lang} />
 

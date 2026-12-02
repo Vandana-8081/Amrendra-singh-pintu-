@@ -4,7 +4,6 @@ import { pageMeta } from '../../../lib/meta';
 import { listCategoriesWithCounts, listPublicBlogs } from '../../../lib/blog-store';
 import BlogsExplorer from '../../../components/blogs/BlogsExplorer';
 import PageBanner from '../../../components/PageBanner';
-import SectionWave from '../../../components/SectionWave';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,9 +37,6 @@ export default async function BlogsPage({ params }: { params: Promise<{ lang: st
         imageSrc="/assets/img/g/g14.jpg"
         imageAlt={hi ? 'संगठन बैठक एवं विचार-विमर्श' : 'Organisation meeting and dialogue'}
       />
-
-      <SectionWave fromBg="#081621" toBg="#ffffff" darkStroke overlay />
-
       <section className="blog-list-section">
         <BlogsExplorer
           initialItems={initialData.items}

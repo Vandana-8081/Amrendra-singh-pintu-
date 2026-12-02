@@ -1,7 +1,6 @@
 'use client';
-// Forms open WhatsApp with a pre-filled message. To store them in APIForge instead, set NEXT_PUBLIC_API_URL.
 import { useState, type FormEvent } from 'react';
-import { WA, type Lang } from '../lib/site';
+import type { Lang } from '../lib/site';
 
 interface ContactFormData {
   name: string;
@@ -18,6 +17,7 @@ export default function ContactForms({ lang }: { lang: Lang }) {
   const t = (a: string, b: string): string => (hi ? a : b);
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
 
   const enquiryOptions: ReadonlyArray<{ value: string; label: string }> = [
     { value: 'general', label: t('सामान्य पूछताछ', 'General Enquiry') },
@@ -44,31 +44,20 @@ export default function ContactForms({ lang }: { lang: Lang }) {
       message: String(fd.get('message') || '').trim(),
     };
 
-    const selectedType = enquiryOptions.find((o) => o.value === data.enquiryType)?.label || data.enquiryType;
-    const api = process.env.NEXT_PUBLIC_API_URL;
     setSending(true);
+    setError(false);
+    setDone(false);
     try {
-      if (api) {
-        await fetch(api, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ form: 'contact', data }),
-        });
-        form.reset();
-      } else {
-        const lines = [
-          t('नया संपर्क संदेश', 'New Contact Message'),
-          `${t('नाम', 'Name')}: ${data.name}`,
-          `${t('फ़ोन', 'Phone')}: ${data.phone}`,
-          data.email ? `${t('ईमेल', 'Email')}: ${data.email}` : null,
-          data.panchayat ? `${t('गाँव / पंचायत', 'Village / Panchayat')}: ${data.panchayat}` : null,
-          `${t('प्रकार', 'Enquiry Type')}: ${selectedType}`,
-          `${t('विषय', 'Subject')}: ${data.subject}`,
-          `${t('संदेश', 'Message')}: ${data.message}`,
-        ].filter((line): line is string => Boolean(line));
-        window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-      }
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error('Contact form submission failed');
+      form.reset();
       setDone(true);
+    } catch {
+      setError(true);
     } finally {
       setSending(false);
     }
@@ -226,11 +215,15 @@ export default function ContactForms({ lang }: { lang: Lang }) {
           </label>
         </div>
 
+        {error ? (
+          <div className="contact-error" role="alert">
+            {t('संदेश ईमेल नहीं हो सका। कृपया थोड़ी देर बाद फिर कोशिश करें।', 'Your message could not be emailed. Please try again shortly.')}
+          </div>
+        ) : null}
+
         {done ? (
           <div className="contact-success" role="status">
-            {process.env.NEXT_PUBLIC_API_URL
-              ? t('आपका संदेश सफलतापूर्वक प्राप्त हो गया है। धन्यवाद!', 'Your message has been received. Thank you!')
-              : t("WhatsApp खुल गया है। वहाँ 'Send' दबाएँ।", "WhatsApp has opened. Press 'Send' there.")}
+            {t('आपका संदेश ईमेल द्वारा भेज दिया गया है। धन्यवाद!', 'Your message was sent by email. Thank you!')}
           </div>
         ) : null}
 
@@ -242,15 +235,9 @@ export default function ContactForms({ lang }: { lang: Lang }) {
               <path d="m12 5 7 7-7 7" />
             </svg>
           </button>
-          <div className="contact-form-note">
-            {t(
-              'कृपया केवल अपने संदेश से संबंधित आवश्यक जानकारी ही साझा करें।',
-              'Please share only the information relevant to your message.'
-            )}
-          </div>
+
         </div>
       </form>
-      <div className="contact-card-tri" aria-hidden="true" />
     </div>
   );
 }

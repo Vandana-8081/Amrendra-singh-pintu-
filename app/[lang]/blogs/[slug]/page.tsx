@@ -4,11 +4,9 @@ import { notFound } from 'next/navigation';
 import { NAME, SITE_URL, path, type Lang } from '../../../../lib/site';
 import { getPublicBlogBySlug } from '../../../../lib/blog-store';
 import { localizePost } from '../../../../lib/blog-i18n';
-import BlogMeta from '../../../../components/blogs/BlogMeta';
 import BlogContent from '../../../../components/blogs/BlogContent';
 import BlogVideo from '../../../../components/blogs/BlogVideo';
 import RelatedBlogs from '../../../../components/blogs/RelatedBlogs';
-import SectionWave from '../../../../components/SectionWave';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,10 +85,10 @@ export default async function BlogDetailPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }} />
 
-      <article className="blog-detail-page">
-        <header className="blog-detail-hero">
-          <div className="wrap blog-detail-head">
-            <nav className="about-crumbs" aria-label={hi ? 'ब्रेडक्रम्ब' : 'Breadcrumb'}>
+      <article className="blog-detail-page zen-blog-page">
+        <header className="blog-detail-hero zen-blog-hero">
+          <div className="wrap zen-blog-head">
+            <nav className="about-crumbs zen-blog-crumbs" aria-label={hi ? 'ब्रेडक्रम्ब' : 'Breadcrumb'}>
               <ol>
                 <li>
                   <Link href={path(lang, 'index')}>{hi ? 'मुख्य पृष्ठ' : 'Home'}</Link>
@@ -106,24 +104,15 @@ export default async function BlogDetailPage({
               </ol>
             </nav>
 
-            <span className="blog-cat-badge" style={{ marginTop: 14, marginBottom: 12 }}>
-              {loc.category}
-            </span>
-            <h1 className="blog-detail-title">{loc.title}</h1>
-            <BlogMeta
-              date={post.publishedAt || post.scheduledAt || post.createdAt}
-              location={loc.location}
-              author={loc.author}
-              lang={lang}
-            />
+            <h1 className="blog-detail-title zen-blog-title">{loc.title}</h1>
+
+            {loc.excerpt ? <p className="zen-blog-excerpt">{loc.excerpt}</p> : null}
           </div>
         </header>
 
-        <SectionWave fromBg="#fff7ec" toBg="#ffffff" />
-
-        <div className="wrap blog-detail-wrap">
+        <div className="wrap blog-detail-wrap zen-blog-wrap">
           {post.featuredImage ? (
-            <figure className="blog-detail-cover">
+            <figure className="blog-detail-cover zen-blog-cover">
               <img src={post.featuredImage} alt={loc.title} />
             </figure>
           ) : null}

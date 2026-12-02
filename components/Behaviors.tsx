@@ -14,6 +14,9 @@ export default function Behaviors() {
     const $$ = <T extends Element = Element>(s: string, r?: ParentNode | null): T[] => Array.from((r || d).querySelectorAll<T>(s));
     const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const undo: Array<() => void> = [];
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
     d.documentElement.classList.add('motion-ready');
     undo.push(() => d.documentElement.classList.remove('motion-ready'));
 
@@ -35,13 +38,21 @@ export default function Behaviors() {
       (es) => es.forEach((e) => {
         if (e.isIntersecting) {
           e.target.classList.add('in');
+          if (e.target.classList.contains('zen-reveal')) {
+            e.target.classList.add('is-in');
+          }
           io.unobserve(e.target);
         }
       }),
-      { threshold: 0.08, rootMargin: '0px 0px -48px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
-    $$('.rv').forEach((n) => io.observe(n));
-    undo.push(() => io.disconnect());
+    const rafReveal = requestAnimationFrame(() => {
+      $$('.rv, .zen-reveal').forEach((n) => io.observe(n));
+    });
+    undo.push(() => {
+      cancelAnimationFrame(rafReveal);
+      io.disconnect();
+    });
 
     // counters
     const count = (el: Element): void => {
@@ -149,17 +160,51 @@ export default function Behaviors() {
         gsap.ticker.add(tickerFn);
         gsap.ticker.lagSmoothing(0);
 
-        if (window.location.hash) {
-          const hashTarget = d.querySelector(window.location.hash);
-          if (hashTarget) {
-            setTimeout(() => lenis && lenis.scrollTo(hashTarget, { offset: -88, duration: 1.05 }), 60);
+        const scrollToHash = (immediate = false): void => {
+          const hash = window.location.hash;
+          if (!hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+            lenisInstance.scrollTo(0, { immediate: true });
+            return;
           }
-        }
+          const target = d.getElementById(decodeURIComponent(hash.slice(1)));
+          if (target) {
+            const scrollNow = () => {
+              lenisInstance.resize();
+              const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 64));
+              if (immediate) {
+                window.scrollTo({ top: y, left: 0, behavior: 'auto' });
+                lenisInstance.scrollTo(y, { immediate: true, force: true });
+              } else {
+                lenisInstance.scrollTo(y, { duration: 0.7, force: true });
+              }
+            };
+            scrollNow();
+            requestAnimationFrame(scrollNow);
+            if (immediate) {
+              setTimeout(scrollNow, 60);
+              setTimeout(scrollNow, 180);
+              setTimeout(scrollNow, 400);
+            }
+          }
+        };
+        const onHashChange = () => scrollToHash(true);
+        on(window, 'hashchange', onHashChange);
+        on(d, 'click', (e) => {
+          const anchor = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+          if (!anchor) return;
+          const url = new URL(anchor.href, window.location.origin);
+          if (url.pathname === window.location.pathname && url.hash) {
+            setTimeout(() => scrollToHash(true), 20);
+          }
+        });
+        scrollToHash(true);
 
         if (d.fonts && d.fonts.ready) {
           await d.fonts.ready;
         }
         if (cancelled) return;
+        scrollToHash(true);
 
         ctx = gsap.context(() => {
           const targets = $$(
@@ -169,13 +214,12 @@ export default function Behaviors() {
           targets.forEach((el) => {
             SplitText.create(el, {
               type: 'lines',
-              mask: 'lines',
               autoSplit: true,
               onSplit(self) {
                 return gsap.from(self.lines, {
-                  yPercent: 100,
+                  y: 22,
                   opacity: 0,
-                  duration: 0.78,
+                  duration: 0.72,
                   stagger: 0.075,
                   ease: 'power3.out',
                   scrollTrigger: {
@@ -188,6 +232,7 @@ export default function Behaviors() {
             });
           });
           ScrollTrigger.refresh();
+          scrollToHash(true);
         });
       });
     }

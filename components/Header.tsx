@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { NAV, PAGES, path, tr, NAME, type Lang, type PageKey } from '../lib/site';
 
 interface DropdownItem {
@@ -11,7 +11,10 @@ interface DropdownItem {
 
 export default function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname() || '/';
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [expandedDropdown, setExpandedDropdown] = useState<PageKey | null>(null);
+  const [dismissedDropdown, setDismissedDropdown] = useState<PageKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const hi = lang === 'hi';
 
@@ -22,7 +25,55 @@ export default function Header({ lang }: { lang: Lang }) {
     return () => window.removeEventListener('scroll', f);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setExpandedDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    const savedY = window.sessionStorage.getItem('language-switch-scroll-y');
+    if (savedY === null) return;
+    window.sessionStorage.removeItem('language-switch-scroll-y');
+    const y = Number(savedY);
+    if (!Number.isFinite(y)) return;
+    const restore = () => window.scrollTo(0, y);
+    const firstFrame = requestAnimationFrame(() => requestAnimationFrame(restore));
+    const afterPaint = window.setTimeout(restore, 100);
+    const afterLayout = window.setTimeout(restore, 350);
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      window.clearTimeout(afterPaint);
+      window.clearTimeout(afterLayout);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!expandedDropdown) return;
+    const onOutside = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (!target?.closest('.nav-dd')) {
+        setExpandedDropdown(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpandedDropdown(null);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [expandedDropdown]);
+
+  const closeMenus = (ddKey?: PageKey) => {
+    setOpen(false);
+    setExpandedDropdown(null);
+    if (ddKey) setDismissedDropdown(ddKey);
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -35,10 +86,28 @@ export default function Header({ lang }: { lang: Lang }) {
 
   const norm = (s: string): string => (s.length > 1 ? s.replace(/\/$/, '') : s);
   const cur = norm(pathname.replace(/^\/hi(?=\/|$)/, '') || '/');
-  const here = (p: PageKey): boolean => norm(path(lang, p)) === cur;
-  const currentPage: PageKey = PAGES.find((p) => here(p)) || 'index';
-  const enHref = path('en', currentPage);
-  const hiHref = path('hi', currentPage);
+  const here = (p: PageKey): boolean =>
+    norm(path(lang, p)) === cur || (p === 'gallery' && norm(path(lang, 'videos')) === cur);
+  const switchLangHref = (target: Lang): string => {
+    const routeWithoutLocalePrefix = pathname.replace(/^\/(?:en|hi)(?=\/|$)/, '') || '/';
+    if (target === 'hi') return routeWithoutLocalePrefix;
+    return `/en${routeWithoutLocalePrefix === '/' ? '' : routeWithoutLocalePrefix}`;
+  };
+  const enHref = switchLangHref('en');
+  const hiHref = switchLangHref('hi');
+  const preserveScrollOnLanguageSwitch = (target: Lang, href: string, event: MouseEvent<HTMLAnchorElement>) => {
+    if (target === lang) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const currentPath = window.location.pathname;
+    const currentRoute = currentPath.replace(/^\/(?:en|hi)(?=\/|$)/, '') || '/';
+    const targetHref = target === 'hi'
+      ? currentRoute
+      : `/en${currentRoute === '/' ? '' : currentRoute}`;
+    const y = Math.round(Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop));
+    window.sessionStorage.setItem('language-switch-scroll-y', String(y));
+    router.push(targetHref || href, { scroll: false });
+  };
   const aboutHref = path(lang, 'about');
   const galleryHref = path(lang, 'gallery');
 
@@ -64,27 +133,43 @@ export default function Header({ lang }: { lang: Lang }) {
         <nav id="primary-navigation" className={`main${open ? ' open' : ''}`} aria-label="Primary">
           {PAGES.filter((p) => NAV[p] && (NAV[p][0] || NAV[p][1])).map((p) =>
             dropdowns[p] ? (
-              <div key={p} className={`nav-dd${here(p) ? ' is-active' : ''}`}>
+              <div
+                key={p}
+                className={`nav-dd${here(p) ? ' is-active' : ''}${expandedDropdown === p ? ' is-expanded' : ''}${dismissedDropdown === p ? ' is-dismissed' : ''}`}
+                onMouseLeave={() => {
+                  if (dismissedDropdown === p) setDismissedDropdown(null);
+                }}
+              >
                 <div className="nav-dd-row">
                   <Link
                     href={path(lang, p)}
                     aria-current={here(p) ? 'page' : undefined}
                     className="nav-link nav-dd-trigger"
-                    onClick={() => setOpen(false)}
+                    onClick={() => closeMenus(p)}
                   >
                     {tr(lang, NAV[p])}
                   </Link>
-                  <span className="nav-caret" aria-hidden="true">
+                  <button
+                    type="button"
+                    className="nav-caret"
+                    aria-label={`${expandedDropdown === p ? 'Close' : 'Open'} ${tr(lang, NAV[p])} submenu`}
+                    aria-expanded={expandedDropdown === p}
+                    aria-controls={`nav-dd-menu-${p}`}
+                    onClick={() => {
+                      setDismissedDropdown(null);
+                      setExpandedDropdown((current) => (current === p ? null : p));
+                    }}
+                  >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m6 9 6 6 6-6" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
-                <div className="nav-dd-menu" role="menu">
+                <div id={`nav-dd-menu-${p}`} className={`nav-dd-menu${expandedDropdown === p ? ' is-open' : ''}`} role="menu">
                   <ul>
                     {dropdowns[p]!.map((item) => (
                       <li key={item.href}>
-                        <Link href={item.href} onClick={() => setOpen(false)}>
+                        <Link href={item.href} onClick={() => closeMenus(p)}>
                           {item.label}
                         </Link>
                       </li>
@@ -98,7 +183,7 @@ export default function Header({ lang }: { lang: Lang }) {
                 href={path(lang, p)}
                 className="nav-link"
                 aria-current={here(p) ? 'page' : undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => closeMenus()}
               >
                 {tr(lang, NAV[p])}
               </Link>
@@ -110,6 +195,8 @@ export default function Header({ lang }: { lang: Lang }) {
           <nav aria-label="Switch language" className="lang-switch">
             <Link
               href={enHref}
+              scroll={false}
+              onClick={(event) => preserveScrollOnLanguageSwitch('en', enHref, event)}
               hrefLang="en"
               lang="en"
               aria-current={lang === 'en' ? 'true' : undefined}
@@ -121,6 +208,8 @@ export default function Header({ lang }: { lang: Lang }) {
             <span aria-hidden="true" className="lang-sep">|</span>
             <Link
               href={hiHref}
+              scroll={false}
+              onClick={(event) => preserveScrollOnLanguageSwitch('hi', hiHref, event)}
               hrefLang="hi"
               lang="hi"
               aria-current={lang === 'hi' ? 'true' : undefined}
