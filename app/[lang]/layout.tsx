@@ -11,21 +11,54 @@ export const dynamicParams = false;
 export function generateStaticParams(): Array<{ lang: Lang }> {
   return LANGS.map((lang) => ({ lang }));
 }
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  authors: [{ name: "अमरेंद्र सिंह 'पिन्टू' (Amarendra Singh Pintu)", url: SITE_URL }],
+  creator: "Amarendra Singh 'Pintu'",
+  publisher: "Amarendra Singh 'Pintu'",
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 export const viewport: Viewport = { themeColor: '#f26b1d' };
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: "अमरेंद्र सिंह 'पिन्टू'",
-  alternateName: ['Amarendra Singh Pintu', 'Amrendra Singh Pintu', 'अमरेंद्र सिंह पिंटू', 'Pintu Singh Amethi'],
-  jobTitle: 'Politician',
-  affiliation: { '@type': 'Organization', name: 'भारतीय जनता पार्टी (Bharatiya Janata Party)' },
-  homeLocation: { '@type': 'Place', name: 'Amethi, Uttar Pradesh, India' },
-  url: SITE_URL,
-  image: `${SITE_URL}/assets/img/portrait-formal.jpg`,
-  email: `mailto:${EMAIL}`,
-  sameAs: [FB, X, IG],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: "अमरेंद्र सिंह 'पिन्टू'",
+      alternateName: ['Amarendra Singh Pintu', 'Amrendra Singh Pintu', 'अमरेंद्र सिंह पिंटू', 'Pintu Singh Amethi'],
+      jobTitle: 'Politician & Social Worker',
+      description: 'Member of Bharatiya Janata Party active in Amethi Assembly (186) through public service, social welfare and organisational outreach.',
+      affiliation: { '@type': 'Organization', name: 'भारतीय जनता पार्टी (Bharatiya Janata Party)' },
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Ramgarh, Amethi, Uttar Pradesh, India',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Amethi',
+          addressRegion: 'Uttar Pradesh',
+          addressCountry: 'IN',
+        },
+      },
+      knowsAbout: ['Public Service', 'Rural Development', 'Organisational Outreach', 'Amethi Assembly 186'],
+      url: SITE_URL,
+      image: `${SITE_URL}/assets/img/portrait-formal.jpg`,
+      email: `mailto:${EMAIL}`,
+      sameAs: [FB, X, IG],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "अमरेंद्र सिंह 'पिन्टू' | Amarendra Singh 'Pintu'",
+      inLanguage: ['hi-IN', 'en-IN'],
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default async function RootLayout({

@@ -207,6 +207,18 @@ export const MEETINGS: readonly MeetingItem[] = [
     ],
   },
   {
+    id: 'm3',
+    img: '/assets/img/smriti-irani-meeting.jpg',
+    width: 1024,
+    height: 768,
+    alt: ["पूर्व केंद्रीय मंत्री श्रीमती स्मृति ईरानी जी को प्रभु श्री रामलला का चित्र भेंट करते हुए अमरेंद्र सिंह 'पिन्टू'", "Amarendra Singh 'Pintu' presenting a framed portrait of Prabhu Shri Ram Lalla to former Union Minister Smt. Smriti Irani Ji"],
+    title: ['श्रीमती स्मृति ईरानी जी से भेंट एवं संवाद', 'Meeting and Dialogue with Smt. Smriti Irani Ji'],
+    text: [
+      'पूर्व केंद्रीय मंत्री एवं अमेठी की पूर्व सांसद श्रीमती स्मृति ईरानी जी से सौजन्य भेंट कर उन्हें मर्यादा पुरुषोत्तम प्रभु श्री रामलला का पावन चित्र भेंट किया। इस अवसर पर संगठनात्मक कार्यों, अमेठी क्षेत्र में जनसेवा से जुड़े अभियानों तथा क्षेत्रीय विकास को निरंतर आगे बढ़ाने के विषयों पर सार्थक संवाद हुआ।',
+      'Paid a courtesy visit to former Union Minister and former Amethi MP Smt. Smriti Irani Ji and presented her with a sacred portrait of Prabhu Shri Ram Lalla. Meaningful discussions took place on organisational activities, public service initiatives in Amethi and continuing regional development efforts.',
+    ],
+  },
+  {
     id: 'm2',
     img: '/assets/img/dharampal-singh-meeting.jpg',
     width: 768,
@@ -221,6 +233,16 @@ export const MEETINGS: readonly MeetingItem[] = [
 ];
 
 export const IDEALS: readonly IdealItem[] = [
+  {
+    id: 'atal-vajpayee',
+    cat: 'bjp',
+    img: '/assets/img/ideals/atal-bihari-vajpayee.jpg',
+    years: ['1924–2018', '1924–2018'],
+    name: ['भारत रत्न अटल बिहारी वाजपेयी', 'Bharat Ratna Atal Bihari Vajpayee'],
+    role: ['भाजपा के संस्थापक अध्यक्ष, पूर्व प्रधानमंत्री', 'Founding president of the BJP, former Prime Minister'],
+    isQuote: true,
+    text: ['छोटे मन से कोई बड़ा नहीं होता, टूटे मन से कोई खड़ा नहीं होता।', 'No one becomes great with a small mind, and no one stands tall with a broken spirit.'],
+  },
   {
     id: 'modi',
     cat: 'bjp',

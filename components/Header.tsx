@@ -5,6 +5,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { NAV, PAGES, path, tr, NAME, type Lang, type PageKey } from '../lib/site';
 
 interface DropdownItem {
+
   href: string;
   label: string;
 }
@@ -28,23 +29,6 @@ export default function Header({ lang }: { lang: Lang }) {
   useEffect(() => {
     setOpen(false);
     setExpandedDropdown(null);
-  }, [pathname]);
-
-  useEffect(() => {
-    const savedY = window.sessionStorage.getItem('language-switch-scroll-y');
-    if (savedY === null) return;
-    window.sessionStorage.removeItem('language-switch-scroll-y');
-    const y = Number(savedY);
-    if (!Number.isFinite(y)) return;
-    const restore = () => window.scrollTo(0, y);
-    const firstFrame = requestAnimationFrame(() => requestAnimationFrame(restore));
-    const afterPaint = window.setTimeout(restore, 100);
-    const afterLayout = window.setTimeout(restore, 350);
-    return () => {
-      cancelAnimationFrame(firstFrame);
-      window.clearTimeout(afterPaint);
-      window.clearTimeout(afterLayout);
-    };
   }, [pathname]);
 
   useEffect(() => {
@@ -101,9 +85,10 @@ export default function Header({ lang }: { lang: Lang }) {
     event.preventDefault();
     const currentPath = window.location.pathname;
     const currentRoute = currentPath.replace(/^\/(?:en|hi)(?=\/|$)/, '') || '/';
-    const targetHref = target === 'hi'
+    const baseHref = target === 'hi'
       ? currentRoute
       : `/en${currentRoute === '/' ? '' : currentRoute}`;
+    const targetHref = `${baseHref}${window.location.search}${window.location.hash}`;
     const y = Math.round(Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop));
     window.sessionStorage.setItem('language-switch-scroll-y', String(y));
     router.push(targetHref || href, { scroll: false });
@@ -119,6 +104,7 @@ export default function Header({ lang }: { lang: Lang }) {
     ],
     gallery: [
       { href: `${galleryHref}#photos`, label: hi ? 'तस्वीरें' : 'Photographs' },
+      { href: `${galleryHref}#press`, label: hi ? 'समाचार' : 'News' },
       { href: `${galleryHref}#videos`, label: hi ? 'वीडियो' : 'Videos' },
     ],
   };

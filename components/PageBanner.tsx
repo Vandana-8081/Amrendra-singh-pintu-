@@ -12,6 +12,8 @@ interface PageBannerProps {
   mobileImageSrc?: string;
   artworkOnly?: boolean;
   fitImageHeight?: boolean;
+  showBreadcrumb?: boolean;
+  bannerClassName?: string;
 }
 
 export default function PageBanner({
@@ -24,11 +26,13 @@ export default function PageBanner({
   mobileImageSrc,
   artworkOnly = false,
   fitImageHeight = false,
+  showBreadcrumb = true,
+  bannerClassName = '',
 }: PageBannerProps) {
   const hi = lang === 'hi';
 
   return (
-    <header className={`pg-banner${artworkOnly ? ' pg-banner-art-only' : ''}${fitImageHeight ? ' pg-banner-fit-image' : ''}`}>
+    <header className={`pg-banner${artworkOnly ? ' pg-banner-art-only' : ''}${fitImageHeight ? ' pg-banner-fit-image' : ''}${bannerClassName ? ` ${bannerClassName}` : ''}`}>
       <picture className={artworkOnly ? 'pg-banner-picture' : undefined}>
         {mobileImageSrc ? <source media="(max-width: 767px)" srcSet={mobileImageSrc} /> : null}
         <img src={imageSrc} alt={imageAlt} className="pg-banner-bg" fetchPriority="high" />
@@ -37,7 +41,7 @@ export default function PageBanner({
       {!artworkOnly ? <div className="pg-banner-glow" aria-hidden="true" /> : null}
 
       <div className="wrap pg-banner-inner">
-        <nav className="pg-banner-crumbs" aria-label={hi ? 'ब्रेडक्रम्ब' : 'Breadcrumb'}>
+        {showBreadcrumb && <nav className="pg-banner-crumbs" aria-label={hi ? 'ब्रेडक्रम्ब' : 'Breadcrumb'}>
           <ol>
             <li>
               <Link href={path(lang, 'index')}>{hi ? 'मुख्य पृष्ठ' : 'Home'}</Link>
@@ -47,7 +51,7 @@ export default function PageBanner({
               <span aria-current="page">{crumbLabel}</span>
             </li>
           </ol>
-        </nav>
+        </nav>}
 
         <div className={artworkOnly ? 'sr-only' : 'pg-banner-copy'}>
           <h1>{title}</h1>

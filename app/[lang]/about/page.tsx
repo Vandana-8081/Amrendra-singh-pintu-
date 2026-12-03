@@ -75,7 +75,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
 
             <div className="about-hero-media">
               <div className="about-hero-portrait-box">
-                <img src="/assets/img/about-portrait.png" alt={NAME(lang)} width={1024} height={1024} />
+                <img src="/assets/img/about-portrait.png?v=2" alt={NAME(lang)} width={1024} height={1024} />
               </div>
             </div>
           </div>
@@ -200,10 +200,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
             <Link href={path(lang, 'seva')} className="ed-nav-card">
               <small>{t('आगे पढ़ें', 'Explore')}</small>
               <h3>{t('जनजीवन एवं जनसेवा', 'Public Life')} →</h3>
-            </Link>
-            <Link href={path(lang, 'meetings')} className="ed-nav-card">
-              <small>{t('आगे पढ़ें', 'Explore')}</small>
-              <h3>{t('भेंट एवं संवाद', 'Meetings & Dialogue')} →</h3>
             </Link>
             <Link href={path(lang, 'gallery')} className="ed-nav-card">
               <small>{t('आगे पढ़ें', 'Explore')}</small>

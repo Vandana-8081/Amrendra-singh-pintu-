@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { VISION, NEWS, TIMELINE, MEETINGS, path, tr, idx, type Lang, type GalleryItem } from '../lib/site';
+import MeetingsSlider from './MeetingsSlider';
 
 export function PageTitle({ title, lead }: { eyebrow?: string; title: string; lead?: string }) {
   return (
@@ -44,36 +45,5 @@ export function PhotoCard({ g, lang }: { g: GalleryItem; lang: Lang }) {
 }
 
 export function MeetingsSection({ lang }: { lang: Lang }) {
-  const hi = lang === 'hi';
-  const t = (a: string, b: string): string => (hi ? a : b);
-  return (
-    <section id="meetings" aria-labelledby="meetings-title" className="meetings-section">
-      <div className="wrap">
-        <div className="sec-head meetings-head rv">
-          <div>
-            <h2 id="meetings-title">{t('भेंट एवं संवाद', 'Meetings & Dialogue')}</h2>
-            <p className="lead">{t('सार्वजनिक जीवन से जुड़ी प्रमुख भेंट एवं संवाद।', 'Key meetings and dialogues from public life.')}</p>
-          </div>
-          <Link className="meetings-all-link" href={`${path(lang, 'gallery')}#photos`}>
-            <span>{t('सारा मीडिया', 'All media')}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="meetings-list">
-          {MEETINGS.map((m, i) => (
-            <article key={m.id} className={`meeting-row rv ${i % 2 === 0 ? 'meeting-row-wide' : 'meeting-row-compact'}`}>
-              <div className="meeting-media">
-                <img src={m.img} alt={tr(lang, m.alt)} width={m.width} height={m.height} loading="lazy" />
-              </div>
-              <div className="meeting-body">
-                <h3>{tr(lang, m.title)}</h3>
-                <p>{tr(lang, m.text)}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <MeetingsSlider lang={lang} items={MEETINGS} />;
 }

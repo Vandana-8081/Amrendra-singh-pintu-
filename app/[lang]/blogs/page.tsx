@@ -34,8 +34,12 @@ export default async function BlogsPage({ params }: { params: Promise<{ lang: st
             ? 'जनसेवा, विकास, जनसंपर्क और जनहित से जुड़े विचार एवं लेख'
             : 'Articles and reflections on public service, development, outreach and public welfare'
         }
-        imageSrc="/assets/img/g/g14.jpg"
-        imageAlt={hi ? 'संगठन बैठक एवं विचार-विमर्श' : 'Organisation meeting and dialogue'}
+        imageSrc="/assets/img/banner/blogs%20banner%20desk.png"
+        mobileImageSrc="/assets/img/banner/blog%20banner%20mobile.png"
+        imageAlt={hi ? 'विचार एवं ब्लॉग बैनर' : 'Thoughts and blogs banner'}
+        fitImageHeight
+        bannerClassName="pg-banner-blog-image"
+        showBreadcrumb={false}
       />
       <section className="blog-list-section">
         <BlogsExplorer

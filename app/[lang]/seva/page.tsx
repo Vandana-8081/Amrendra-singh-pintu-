@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { G, path, type Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
-import { PhotoCard } from '../../../components/Blocks';
+import InfinitePhotoSlider from '../../../components/InfinitePhotoSlider';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -193,38 +193,7 @@ export default async function Seva({ params }: { params: Promise<{ lang: string 
       </section>
 
 
-      <section id="visuals" className="jsv-visuals">
-        <div className="wrap slider">
-          <div className="jsv-visuals-head rv">
-            <div>
-              <h2>
-                {t('सेवा की तस्वीरें', 'Photographs of service')}{' '}
-                <span>{t('शब्दों से अधिक कहती हैं', 'often say more than words')}</span>
-              </h2>
-              <p>
-                {t(
-                  'जनसंपर्क, सेवा और प्रत्यक्ष सहभागिता के ये क्षण इस यात्रा का सबसे जीवंत प्रमाण हैं।',
-                  'Moments of presence, assistance and direct engagement form the most vivid record of this journey.'
-                )}
-              </p>
-            </div>
-            <div className="jsv-visuals-actions">
-              <div className="nav-btns">
-                <button data-prev aria-label={t('पिछला', 'Previous')}>←</button>
-                <button data-next aria-label={t('अगला', 'Next')}>→</button>
-              </div>
-              <Link className="meetings-all-link" href={`${path(lang, 'gallery')}#photos`}>
-                {t('पूरी गैलरी', 'Full gallery')} →
-              </Link>
-            </div>
-          </div>
-          <div className="rail">
-            {visualPhotos.map((g) => (
-              <PhotoCard key={g[0]} g={g} lang={lang} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <InfinitePhotoSlider items={visualPhotos} lang={lang} />
     </div>
   );
 }

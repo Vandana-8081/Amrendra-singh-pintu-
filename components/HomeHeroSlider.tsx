@@ -8,7 +8,7 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
   const surname = lang === 'hi' ? 'सिंह' : 'Singh';
   const nameParts = name.split(surname);
   const nameTail = nameParts.slice(1).join(surname);
-  const nickname = nameTail.match(/'([^']+)'/)?.[1];
+  const nickname = nameTail.match(/(['‘][^'’]+['’])/)?.[1];
   const nameTailParts = nickname ? nameTail.split(nickname) : [nameTail];
   return (
     <section className="hero-banner" aria-label="Amarendra Singh Pintu campaign banners">
@@ -25,7 +25,7 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
         <SwiperSlide>
           <picture>
             <source media="(max-width: 767px)" srcSet="/assets/img/banner%20mobile1.jpg.jpeg" />
-            <img src="/assets/img/banner1.jpg.jpeg" alt={name} width={1920} height={800} fetchPriority="high" />
+            <img src="/assets/img/banner%20desk1.jpg.jpeg" alt={name} width={1920} height={800} fetchPriority="high" />
           </picture>
           <div className="hero-banner-copy" aria-hidden="true">
             <p className="hero-banner-name">

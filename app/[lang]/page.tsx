@@ -26,15 +26,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section className="lead-profile" aria-labelledby="lead-profile-title">
         <div className="wrap lead-profile-grid">
-          <div className="lead-profile-media rv">
-            <div className="lead-profile-frame">
-              <img src="/assets/img/pintu-profile-jacket.jpg" alt={NAME(lang)} loading="lazy" width={760} height={960} />
-            </div>
-          </div>
-
           <div className="lead-profile-copy">
             <h2 id="lead-profile-title" className="lead-profile-title rv">
-              {t('जनसेवा, संगठन और जनसंवाद', 'Public service, organisation and outreach')}
+              {hi ? 'जनसेवा, संगठन और जनसंवाद' : <>Public service, organisation and<br />outreach</>}
             </h2>
             <div className="lead-profile-body">
               <p className="rv d1">
@@ -55,6 +49,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <span>{t('पूरा सफर पढ़ें', 'Read the full journey')}</span>
                 <span className="lead-profile-cta-arrow" aria-hidden="true">→</span>
               </Link>
+            </div>
+          </div>
+
+          <div className="lead-profile-media rv">
+            <div className="lead-profile-frame">
+              <img src="/assets/img/pintu-profile-green.png" alt={NAME(lang)} loading="lazy" width={760} height={960} />
             </div>
           </div>
         </div>

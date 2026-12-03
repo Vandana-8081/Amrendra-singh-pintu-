@@ -120,7 +120,9 @@ export default function AssistantWidget({ lang }: { lang: Lang }) {
           aria-label={t('सहायक से पूछें', 'Ask Assistant')}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <line x1="8" y1="9" x2="16" y2="9" />
+            <line x1="8" y1="13" x2="13" y2="13" />
           </svg>
           <span className="ai-fab-label">{t('\u0938\u0939\u093e\u092f\u0915 \u0938\u0947 \u092a\u0942\u091b\u0947\u0902', 'Ask assistant')}</span>
         </button>
@@ -134,12 +136,6 @@ export default function AssistantWidget({ lang }: { lang: Lang }) {
         >
           <header className="ai-head">
             <div className="ai-head-brand">
-              <span className="ai-head-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
-                  <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
-                </svg>
-              </span>
               <div>
                 <h2 className="ai-head-title">{t('अमरेंद्र सहायक', 'Amrendra Assistant')}</h2>
                 <p className="ai-head-sub">{t('हिंदी या अंग्रेज़ी में पूछें', 'Ask in Hindi or English')}</p>

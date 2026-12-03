@@ -3,6 +3,7 @@ import type { Lang } from '../../../lib/site';
 import { pageMeta } from '../../../lib/meta';
 import PageBanner from '../../../components/PageBanner';
 import Gallery from '../../../components/Gallery';
+import PressClippings from '../../../components/PressClippings';
 import Videos from '../../../components/Videos';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -37,6 +38,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
           <Gallery lang={lang} />
         </div>
       </section>
+      <PressClippings lang={lang} />
       <Videos lang={lang} />
     </>
   );

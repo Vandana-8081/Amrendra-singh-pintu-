@@ -17,6 +17,10 @@ export default async function Greetings({ params }: { params: Promise<{ lang: st
   return (
     <div className="ecard-page">
       <header className="ecard-hero">
+        <picture className="ecard-hero-picture" aria-hidden="true">
+          <source media="(max-width: 767px)" srcSet="/assets/img/banner/blog%20banner%20mobile.png" />
+          <img src="/assets/img/banner/ecard%20desk%20b.png" alt="" />
+        </picture>
         <div className="ecard-container">
           <div className="ecard-hero-inner">
             <h1>{t('e-Card: अपने नाम से शुभकामनाएँ भेजें', 'e-Card: send greetings with your name')}</h1>
@@ -26,7 +30,6 @@ export default async function Greetings({ params }: { params: Promise<{ lang: st
                 'Choose an occasion, add your name and photo, and download the card or share it straight to WhatsApp.'
               )}
             </p>
-            <div className="ecard-hero-bar" aria-hidden="true" />
           </div>
         </div>
       </header>

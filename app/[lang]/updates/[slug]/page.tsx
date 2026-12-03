@@ -18,13 +18,34 @@ export async function generateMetadata({
   const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
   const item = UPDATES.find((u) => u.slug === slug);
   if (!item) return {};
+  const title = `${tr(lang, item.title)} | ${NAME(lang)}`;
+  const description = tr(lang, item.summary);
+  const url = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
+  const hiUrl = `${SITE_URL}${path('hi', 'updates')}/${item.slug}`;
+  const enUrl = `${SITE_URL}${path('en', 'updates')}/${item.slug}`;
+  const ogImg = `${SITE_URL}${item.img}`;
   return {
-    title: `${tr(lang, item.title)} | ${NAME(lang)}`,
-    description: tr(lang, item.summary),
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: { hi: hiUrl, en: enUrl, 'x-default': hiUrl },
+    },
     openGraph: {
+      type: 'article',
+      siteName: NAME(lang),
       title: tr(lang, item.title),
-      description: tr(lang, item.summary),
-      images: [`${SITE_URL}${item.img}`],
+      description,
+      url,
+      locale: lang === 'hi' ? 'hi_IN' : 'en_IN',
+      publishedTime: item.dateISO,
+      images: [ogImg],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: tr(lang, item.title),
+      description,
+      images: [ogImg],
     },
   };
 }
@@ -46,9 +67,21 @@ export default async function UpdateDetailPage({
   const others = [1, 2, 3]
     .map((offset) => UPDATES[(curIdx + offset) % UPDATES.length])
     .filter((u) => u && u.slug !== item.slug);
+  const updateUrl = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
+  const newsArticleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: tr(lang, item.title),
+    description: tr(lang, item.summary),
+    image: [`${SITE_URL}${item.img}`],
+    datePublished: item.dateISO,
+    author: { '@type': 'Person', name: NAME(lang) },
+    mainEntityOfPage: updateUrl,
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }} />
       <div className="page-hero">
         <div className="wrap">
           <div className="ph-grid">

@@ -377,5 +377,74 @@ export const INITIAL_BLOG_DB: BlogDatabase = {
       createdAt: '2026-11-18T08:00:00.000Z',
       updatedAt: '2026-11-18T08:00:00.000Z',
     },
+    {
+      id: 'blog-7',
+      title: 'प्रधानमंत्री आवास योजना (PMAY-U 2.0): हर परिवार के पक्के घर के सपने को साकार करने की पहल',
+      titleEn: "Pradhan Mantri Awas Yojana (PMAY-U 2.0): Fulfilling Every Family's Dream of a Pucca Home",
+      slug: 'pradhan-mantri-awas-yojana-pmay-u-2',
+      excerpt: 'हर परिवार के लिए एक सुरक्षित, सम्मानजनक और पक्का घर जीवन की बुनियादी जरूरत है। प्रधानमंत्री आवास योजना–शहरी 2.0 (PMAY-U 2.0) पात्र शहरी परिवारों को अपना घर बनाने, खरीदने अथवा किफायती आवास की सुविधा प्रदान करने की महत्वपूर्ण पहल है।',
+      excerptEn: 'A safe, dignified pucca home is a fundamental need for every family. Pradhan Mantri Awas Yojana–Urban 2.0 (PMAY-U 2.0) supports eligible urban families in building, buying, or accessing affordable housing.',
+      content: `
+        <h3>हर परिवार के अपने पक्के घर के सपने को साकार करने की दिशा में एक महत्वपूर्ण पहल</h3>
+        <p>हर परिवार के लिए एक सुरक्षित, सम्मानजनक और पक्का घर जीवन की बुनियादी जरूरत है। <strong>प्रधानमंत्री आवास योजना–शहरी 2.0 (PMAY-U 2.0)</strong> इसी दिशा में सरकार की एक महत्वपूर्ण पहल है, जिसका उद्देश्य पात्र शहरी परिवारों को अपना घर बनाने, खरीदने अथवा किफायती आवास की सुविधा प्राप्त करने में सहायता प्रदान करना है।</p>
+        <p>शहरी क्षेत्रों के लिए PMAY-U 2.0 को <strong>1 सितंबर 2024</strong> से लागू किया गया है। योजना के माध्यम से पात्र शहरी गरीब एवं मध्यम वर्गीय परिवारों की आवास संबंधी आवश्यकताओं को पूरा करने का प्रयास किया जा रहा है।</p>
+        <h2>योजना का उद्देश्य</h2>
+        <p>PMAY-U 2.0 के माध्यम से पात्र परिवारों को <strong>घर के निर्माण, खरीद या किफायती किराये</strong> के लिए सहायता उपलब्ध कराने का प्रावधान है।</p>
+        <p>योजना के अंतर्गत ऐसे परिवारों को प्राथमिकता दी जाती है जिनके पास देश में कहीं भी अपना पक्का घर नहीं है। इसका उद्देश्य जरूरतमंद परिवारों को बेहतर आवास सुविधा उपलब्ध कराकर उनके जीवन स्तर में सुधार लाना है।</p>
+        <h2>योजना के प्रमुख घटक</h2>
+        <p>PMAY-U 2.0 को मुख्य रूप से चार प्रमुख घटकों के माध्यम से लागू किया जा रहा है:</p>
+        <ul><li><strong>Beneficiary Led Construction (BLC)</strong> – पात्र परिवारों को अपनी उपलब्ध भूमि पर पक्का घर बनाने के लिए सहायता।</li><li><strong>Affordable Housing in Partnership (AHP)</strong> – साझेदारी के माध्यम से पात्र परिवारों के लिए किफायती आवास उपलब्ध कराने की व्यवस्था।</li><li><strong>Affordable Rental Housing (ARH)</strong> – पात्र परिवारों के लिए किफायती किराये के आवास की सुविधा।</li><li><strong>Interest Subsidy Scheme (ISS)</strong> – पात्र लाभार्थियों को होम लोन पर ब्याज सब्सिडी का लाभ।</li></ul>
+        <h2>किन परिवारों को मिल सकता है लाभ?</h2>
+        <p>PMAY-U 2.0 के अंतर्गत पात्रता संबंधित आय वर्ग और योजना के घटक के अनुसार निर्धारित की जाती है। <strong>EWS, LIG और MIG</strong> श्रेणियों के पात्र परिवार योजना के विभिन्न घटकों के माध्यम से लाभ प्राप्त कर सकते हैं।</p>
+        <p>योजना का लाभ प्राप्त करने के लिए पात्र परिवार के पास देश के किसी भी हिस्से में पहले से अपना पक्का घर नहीं होना चाहिए।</p>
+        <h2>महिलाओं और कमजोर वर्गों पर विशेष ध्यान</h2>
+        <p>योजना के अंतर्गत महिलाओं, विधवाओं, दिव्यांगजनों, वरिष्ठ नागरिकों, अनुसूचित जाति एवं अनुसूचित जनजाति, अल्पसंख्यकों तथा अन्य कमजोर एवं वंचित वर्गों की आवास संबंधी आवश्यकताओं को भी ध्यान में रखा गया है।</p>
+        <h2>कैसे लें योजना का लाभ?</h2>
+        <p>योजना का लाभ लेने के लिए सबसे पहले अपनी <strong>पात्रता और संबंधित योजना घटक</strong> की जानकारी प्राप्त करें। आवेदन के दौरान आवश्यक दस्तावेज एवं आय संबंधी प्रमाण प्रस्तुत करने होते हैं।</p>
+        <p><strong>ध्यान दें:</strong> केवल आवेदन करने से योजना का लाभ मिलना सुनिश्चित नहीं होता। लाभ संबंधित नियमों, पात्रता और सत्यापन प्रक्रिया के आधार पर प्रदान किया जाता है।</p>
+        <h3>सही जानकारी, सही योजना और सही लाभ</h3>
+        <p>सरकारी योजनाओं का लाभ तभी प्रभावी रूप से प्राप्त किया जा सकता है जब पात्र नागरिकों तक योजना की सही और सरल जानकारी पहुँचे। हमारा प्रयास है कि नागरिकों को उपलब्ध सरकारी योजनाओं के बारे में जागरूक किया जाए और उन्हें सही जानकारी तक पहुँचने में सहायता मिले।</p>
+      `.trim(),
+      contentEn: `
+        <h3>A key initiative toward fulfilling every family’s dream of a pucca home</h3>
+        <p>A safe, dignified, and permanent home is a basic necessity for every family. <strong>Pradhan Mantri Awas Yojana–Urban 2.0 (PMAY-U 2.0)</strong> is a major government initiative aimed at helping eligible urban families construct, purchase, or access affordable housing.</p>
+        <p>Implemented for urban areas from <strong>1 September 2024</strong>, the scheme strives to address the housing needs of eligible urban poor and middle-class families.</p>
+        <h2>Objective of the Scheme</h2>
+        <p>Under PMAY-U 2.0, eligible families are assisted for <strong>house construction, purchase, or affordable rental housing</strong>, with priority given to families who do not own a pucca house anywhere in the country.</p>
+        <h2>Key Verticals of the Scheme</h2>
+        <ul><li><strong>Beneficiary Led Construction (BLC)</strong> – Financial assistance to construct a pucca house on own land.</li><li><strong>Affordable Housing in Partnership (AHP)</strong> – Affordable housing through public-private partnerships.</li><li><strong>Affordable Rental Housing (ARH)</strong> – Affordable rental accommodation for eligible beneficiaries.</li><li><strong>Interest Subsidy Scheme (ISS)</strong> – Interest subsidy benefits on home loans.</li></ul>
+        <h2>Who Is Eligible?</h2>
+        <p>Eligible families from <strong>EWS, LIG, and MIG</strong> categories can benefit across the verticals, provided they do not already own a pucca house anywhere in India.</p>
+        <h2>How to Avail the Benefit</h2>
+        <p>Check your <strong>eligibility and applicable vertical</strong> and keep identity and income documents ready. Benefits are granted strictly after verification as per scheme norms.</p>
+        <h3>Right Information, Right Scheme, Right Benefit</h3>
+        <p>Welfare schemes deliver maximum impact when citizens receive clear, accurate guidance.</p>
+      `.trim(),
+      category: 'सरकारी योजनाएँ',
+      location: 'अमेठी, उत्तर प्रदेश',
+      locationEn: 'Amethi, Uttar Pradesh',
+      author: 'अमरेंद्र सिंह पिंटू जी',
+      authorEn: 'Amarendra Singh Pintu Ji',
+      featuredImage: '/assets/img/blogs/pmay-u-2.webp',
+      gallery: ['/assets/img/blogs/pmay-u-2.webp'],
+      videoUrl: '',
+      quote: 'हर परिवार के पास अपना सुरक्षित घर हो—यह एक बेहतर और सशक्त समाज की मजबूत नींव है।',
+      quoteEn: 'A safe home for every family is the strongest foundation of a better and empowered society.',
+      tags: ['सरकारी योजनाएँ', 'PMAY-U 2.0', 'प्रधानमंत्री आवास योजना', 'अमेठी'],
+      tagsEn: ['Government Schemes', 'PMAY-U 2.0', 'Pradhan Mantri Awas Yojana', 'Amethi'],
+      status: 'published',
+      featured: false,
+      publishedAt: '2026-12-02T08:00:00.000Z',
+      scheduledAt: null,
+      seoTitle: 'प्रधानमंत्री आवास योजना (PMAY-U 2.0) | सरकारी योजनाएँ',
+      seoTitleEn: 'Pradhan Mantri Awas Yojana (PMAY-U 2.0) | Government Schemes',
+      seoDescription: 'प्रधानमंत्री आवास योजना–शहरी 2.0 (PMAY-U 2.0) के उद्देश्य, घटक (BLC, AHP, ARH, ISS), पात्रता और आवेदन प्रक्रिया की संपूर्ण जानकारी।',
+      seoDescriptionEn: 'Complete guide to Pradhan Mantri Awas Yojana–Urban 2.0 (PMAY-U 2.0): objectives, four verticals, eligibility and verification process.',
+      focusKeyword: 'प्रधानमंत्री आवास योजना PMAY-U 2.0',
+      ogImage: '/assets/img/blogs/pmay-u-2.webp',
+      canonicalUrl: '',
+      createdAt: '2026-12-02T08:00:00.000Z',
+      updatedAt: '2026-12-02T08:00:00.000Z',
+    },
   ],
 };

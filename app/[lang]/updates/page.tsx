@@ -22,13 +22,13 @@ export default async function UpdatesPage({ params }: { params: Promise<{ lang: 
         crumbLabel={t('अपडेट्स', 'Updates')}
         tag={t('क्षेत्रीय दौरे एवं जनसेवा', 'Field Visits & Service')}
         title={t('अपडेट्स एवं गतिविधियाँ', 'Updates & Activities')}
-        subtitle={t(
-          'अमेठी क्षेत्र में किए जा रहे दौरों, जनसंपर्क, जनसेवा के कार्यों, धार्मिक-सांस्कृतिक सहभागिता और प्रमुख गतिविधियों की ताज़ा जानकारी।',
-          'Follow recent field visits, public outreach, Sewa Sankalp programmes, community gatherings and service initiatives across Amethi.'
-        )}
-        imageSrc="/assets/img/banner/updaes%20banner%20desk.png"
+        subtitle=""
+        imageSrc="/assets/img/banner/updates%20banner%20desk.png"
+        mobileImageSrc="/assets/img/banner/updates%20banner%20mobile.png"
         imageAlt={t('जनसंपर्क एवं क्षेत्रीय दौरे', 'Public outreach and field visits')}
         fitImageHeight
+        showBreadcrumb={false}
+        bannerClassName="upd-banner"
       />
 
       <section className="upd-list-section" aria-labelledby="all-updates-heading">

@@ -14,7 +14,15 @@ export default function Behaviors() {
     const $$ = <T extends Element = Element>(s: string, r?: ParentNode | null): T[] => Array.from((r || d).querySelectorAll<T>(s));
     const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const undo: Array<() => void> = [];
-    if (!window.location.hash) {
+    const savedLangYRaw = window.sessionStorage.getItem('language-switch-scroll-y');
+    if (savedLangYRaw !== null) {
+      window.sessionStorage.removeItem('language-switch-scroll-y');
+    }
+    let pendingLangY: number | null =
+      savedLangYRaw !== null && Number.isFinite(Number(savedLangYRaw)) ? Number(savedLangYRaw) : null;
+    if (pendingLangY !== null) {
+      window.scrollTo({ top: pendingLangY, left: 0, behavior: 'auto' });
+    } else if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
     d.documentElement.classList.add('motion-ready');
@@ -160,7 +168,23 @@ export default function Behaviors() {
         gsap.ticker.add(tickerFn);
         gsap.ticker.lagSmoothing(0);
 
+        const getHeaderOffset = (targetTop: number): number => {
+          const hdr = d.querySelector<HTMLElement>('.hdr');
+          const currentH = hdr ? Math.round(hdr.getBoundingClientRect().height) : 72;
+          if (targetTop > 20) {
+            return window.innerWidth <= 640 ? 66 : 70;
+          }
+          return currentH + 4;
+        };
+
         const scrollToHash = (immediate = false): void => {
+          if (pendingLangY !== null) {
+            const yNum = pendingLangY;
+            lenisInstance.resize();
+            window.scrollTo({ top: yNum, left: 0, behavior: 'auto' });
+            lenisInstance.scrollTo(yNum, { immediate: true, force: true });
+            return;
+          }
           const hash = window.location.hash;
           if (!hash) {
             window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -169,33 +193,39 @@ export default function Behaviors() {
           }
           const target = d.getElementById(decodeURIComponent(hash.slice(1)));
           if (target) {
-            const scrollNow = () => {
+            const scrollNow = (isImmediate: boolean) => {
               lenisInstance.resize();
-              const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 64));
-              if (immediate) {
+              const rawTop = target.getBoundingClientRect().top + window.scrollY;
+              const offset = getHeaderOffset(rawTop - 70);
+              const y = Math.max(0, Math.round(rawTop - offset));
+              if (isImmediate) {
                 window.scrollTo({ top: y, left: 0, behavior: 'auto' });
                 lenisInstance.scrollTo(y, { immediate: true, force: true });
               } else {
                 lenisInstance.scrollTo(y, { duration: 0.7, force: true });
               }
             };
-            scrollNow();
-            requestAnimationFrame(scrollNow);
+            scrollNow(immediate);
             if (immediate) {
-              setTimeout(scrollNow, 60);
-              setTimeout(scrollNow, 180);
-              setTimeout(scrollNow, 400);
+              requestAnimationFrame(() => scrollNow(true));
+              setTimeout(() => scrollNow(true), 60);
+              setTimeout(() => scrollNow(true), 180);
+              setTimeout(() => scrollNow(true), 400);
             }
           }
         };
-        const onHashChange = () => scrollToHash(true);
+        const onHashChange = () => {
+          pendingLangY = null;
+          scrollToHash(false);
+        };
         on(window, 'hashchange', onHashChange);
         on(d, 'click', (e) => {
           const anchor = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
           if (!anchor) return;
           const url = new URL(anchor.href, window.location.origin);
           if (url.pathname === window.location.pathname && url.hash) {
-            setTimeout(() => scrollToHash(true), 20);
+            pendingLangY = null;
+            setTimeout(() => scrollToHash(false), 20);
           }
         });
         scrollToHash(true);

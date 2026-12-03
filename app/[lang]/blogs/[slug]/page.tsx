@@ -28,16 +28,24 @@ export async function generateMetadata({
   const ogImg = post.ogImage || post.featuredImage || '/assets/img/g/g01.jpg';
   const fullOg = ogImg.startsWith('http') ? ogImg : `${SITE_URL}${ogImg}`;
 
+  const hiUrl = `${SITE_URL}${path('hi', 'blogs')}/${post.slug}`;
+  const enUrl = `${SITE_URL}${path('en', 'blogs')}/${post.slug}`;
+
   return {
     title,
     description,
     keywords: post.focusKeyword ? [post.focusKeyword, ...loc.tags] : loc.tags,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: { hi: hiUrl, en: enUrl, 'x-default': hiUrl },
+    },
     openGraph: {
       type: 'article',
+      siteName: NAME(lang),
       title,
       description,
       url: canonical,
+      locale: lang === 'hi' ? 'hi_IN' : 'en_IN',
       images: [fullOg],
       publishedTime: post.publishedAt || post.createdAt,
       authors: [loc.author],
