@@ -2464,7 +2464,7 @@ html[lang=hi] .about-aside-row dt{font-size:1rem;letter-spacing:0;text-transform
   .pg-banner{min-height:280px;align-items:flex-end}
   .pg-banner-overlay{background:linear-gradient(180deg,rgba(8,22,33,.65) 0%,rgba(8,22,33,.88) 55%,rgba(8,22,33,.94) 100%)}
 }
-.pg-banner-art-only{display:block;width:100%;height:calc(100vw * 674 / 2048);min-height:0;aspect-ratio:2048/674;padding:0}
+.pg-banner-art-only{display:block;width:100%;height:calc(100vw * 768 / 2048);min-height:0;aspect-ratio:2048/768;padding:0}
 .pg-banner-art-only .pg-banner-picture{position:absolute;inset:0;display:block;width:100%;height:100%}
 .pg-banner-art-only .pg-banner-bg{object-fit:fill;object-position:center}
 .pg-banner-art-only .pg-banner-crumbs{display:none}

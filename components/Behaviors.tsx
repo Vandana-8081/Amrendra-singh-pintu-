@@ -15,13 +15,24 @@ export default function Behaviors() {
     const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const undo: Array<() => void> = [];
     const savedLangYRaw = window.sessionStorage.getItem('language-switch-scroll-y');
-    if (savedLangYRaw !== null) {
+    const savedLangTsRaw = window.sessionStorage.getItem('language-switch-scroll-ts');
+    const isFreshLangSwitch =
+      savedLangYRaw !== null &&
+      savedLangTsRaw !== null &&
+      Number.isFinite(Number(savedLangYRaw)) &&
+      Date.now() - Number(savedLangTsRaw) < 2500;
+    let pendingLangY: number | null = isFreshLangSwitch ? Number(savedLangYRaw) : null;
+    if (!isFreshLangSwitch && (savedLangYRaw !== null || savedLangTsRaw !== null)) {
       window.sessionStorage.removeItem('language-switch-scroll-y');
+      window.sessionStorage.removeItem('language-switch-scroll-ts');
     }
-    let pendingLangY: number | null =
-      savedLangYRaw !== null && Number.isFinite(Number(savedLangYRaw)) ? Number(savedLangYRaw) : null;
     if (pendingLangY !== null) {
       window.scrollTo({ top: pendingLangY, left: 0, behavior: 'auto' });
+      const clearTimer = window.setTimeout(() => {
+        window.sessionStorage.removeItem('language-switch-scroll-y');
+        window.sessionStorage.removeItem('language-switch-scroll-ts');
+      }, 800);
+      undo.push(() => window.clearTimeout(clearTimer));
     } else if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }

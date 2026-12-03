@@ -91,6 +91,7 @@ export default function Header({ lang }: { lang: Lang }) {
     const targetHref = `${baseHref}${window.location.search}${window.location.hash}`;
     const y = Math.round(Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop));
     window.sessionStorage.setItem('language-switch-scroll-y', String(y));
+    window.sessionStorage.setItem('language-switch-scroll-ts', String(Date.now()));
     router.push(targetHref || href, { scroll: false });
   };
   const aboutHref = path(lang, 'about');

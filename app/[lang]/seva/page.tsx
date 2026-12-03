@@ -73,7 +73,7 @@ export default async function Seva({ params }: { params: Promise<{ lang: string 
     },
     {
       cls: 'jsv-area-md',
-      img: '/assets/img/t/g16.jpg',
+      img: '/assets/img/public-life/18-watt-solar-led-street-light-1000x1000.webp',
       title: t('लोहिया समग्र ग्राम विकास, हैंडपंप एवं सौर ऊर्जा', 'Village Development, Water & Solar Utilities'),
       text: t(
         'अमेठी की पिछड़ी ग्रामसभाओं को डॉ. राम मनोहर लोहिया समग्र ग्राम विकास योजना में चयनित कराने तथा सार्वजनिक स्थलों पर हैंडपंप व सौर ऊर्जा सुविधाएँ स्थापित कराने का कार्य।',

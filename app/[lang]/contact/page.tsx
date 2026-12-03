@@ -46,7 +46,7 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
 
             <div className="contact-hero-media">
               <div className="contact-hero-portrait">
-                <img src="/assets/img/contact-portrait-olive.png" alt={NAME(lang)} width={2000} height={1700} />
+                <img src="/assets/img/contact-portrait-shirt.png" alt={NAME(lang)} width={1024} height={1024} />
               </div>
             </div>
           </div>
