@@ -3,15 +3,18 @@
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
+import Hero3DShowcase from './Hero3DShowcase';
 
 export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi' | 'en' }) {
   const surname = lang === 'hi' ? 'सिंह' : 'Singh';
   const nameParts = name.split(surname);
   const nameTail = nameParts.slice(1).join(surname);
   const nickname = nameTail.match(/(['‘][^'’]+['’])/)?.[1];
-  const nameTailParts = nickname ? nameTail.split(nickname) : [nameTail];
   return (
-    <section className="hero-banner" aria-label="Amarendra Singh Pintu campaign banners">
+    <section
+      className="hero-banner"
+      aria-label="Amarendra Singh Pintu campaign banners"
+    >
       <h1 className="sr-only">{name}</h1>
       <Swiper
         modules={[Autoplay, Navigation]}
@@ -29,17 +32,23 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
           </picture>
           <div className="hero-banner-copy" aria-hidden="true">
             <p className="hero-banner-name">
-              {nameParts[0]}<span className="hero-banner-surname">{surname}</span>
-              {nickname ? <>{nameTailParts[0]}<span className="hero-banner-nickname">{nickname}</span>{nameTailParts.slice(1).join(nickname)}</> : nameTail}
+              <span className="hero-banner-line1">
+                {nameParts[0]}<span className="hero-banner-surname">{surname}</span>
+              </span>
+              {nickname ? (
+                <span className="hero-banner-line2">
+                  <span className="hero-banner-nickname">{nickname}</span>
+                </span>
+              ) : (
+                nameTail && <span className="hero-banner-line2">{nameTail}</span>
+              )}
             </p>
             <p className="hero-banner-tagline">{lang === 'hi' ? 'भारतीय जनता पार्टी के सदस्य' : 'Member of the Bharatiya Janata Party'}</p>
+            <p className="hero-banner-subtagline">{lang === 'hi' ? 'जनकल्याण एवं सामाजिक विकास के प्रति समर्पित।' : 'Dedicated to public welfare and social development.'}</p>
           </div>
         </SwiperSlide>
-        <SwiperSlide>
-          <picture>
-            <source media="(max-width: 767px)" srcSet="/assets/img/banner%20mobile2.jpg.jpeg" />
-            <img src="/assets/img/banner2.jpg.jpeg" alt={`${name} at a public programme`} width={1920} height={800} />
-          </picture>
+        <SwiperSlide className="hero-banner-3d-slide">
+          <Hero3DShowcase lang={lang} />
         </SwiperSlide>
       </Swiper>
       <button type="button" className="hero-banner-control hero-banner-prev" aria-label="Previous banner">

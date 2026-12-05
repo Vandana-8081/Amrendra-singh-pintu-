@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '../../../lib/meta';
 import ContactForms from '../../../components/Forms';
+import PageBanner from '../../../components/PageBanner';
 import { EMAIL, FB, X, IG, NAME, type Lang } from '../../../lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -16,43 +17,23 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
 
   return (
     <div className="contact-page">
-      <section className="contact-hero">
-        <div className="contact-hero-grid-bg" aria-hidden="true" />
-        <div className="contact-hero-glow contact-hero-glow-saffron" aria-hidden="true" />
-        <div className="contact-hero-glow contact-hero-glow-green" aria-hidden="true" />
-
-        <div className="contact-container">
-          <div className="contact-hero-grid">
-            <div className="contact-hero-copy">
-              <div className="contact-hero-copy-inner">
-                <h1>{t('संपर्क करें', 'Connect')}</h1>
-                <p>
-                  {t(
-                    'जनता से जुड़े मुद्दों, कार्यक्रम आमंत्रण, मीडिया संवाद या अन्य आधिकारिक संपर्क के लिए उपलब्ध माध्यमों का उपयोग करें।',
-                    'For public matters, event invitations, media enquiries or other official communication, use the available contact channels.'
-                  )}
-                </p>
-                <a href="#contact-main" className="contact-hero-cta">
-                  <span>{t('संदेश भेजें', 'Send a message')}</span>
-                  <span className="contact-hero-cta-icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 5v14" />
-                      <path d="m19 12-7 7-7-7" />
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-hero-media">
-              <div className="contact-hero-portrait">
-                <img src="/assets/img/contact-portrait-shirt.png" alt={NAME(lang)} width={1024} height={1024} />
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
+      <div className="contact-banner-wrap">
+      <PageBanner
+        lang={lang}
+        title={t('\u0938\u0902\u092A\u0930\u094D\u0915 \u0915\u0930\u0947\u0902', 'Contact')}
+        subtitle={t(
+          '\u091C\u0928\u0924\u093E \u0938\u0947 \u091C\u0941\u0921\u093C\u0947 \u092E\u0941\u0926\u094D\u0926\u094B\u0902, \u0915\u093E\u0930\u094D\u092F\u0915\u094D\u0930\u092E \u0906\u092E\u0902\u0924\u094D\u0930\u0923, \u092E\u0940\u0921\u093F\u092F\u093E \u0938\u0902\u0935\u093E\u0926 \u092F\u093E \u0905\u0928\u094D\u092F \u0906\u0927\u093F\u0915\u093E\u0930\u093F\u0915 \u0938\u0902\u092A\u0930\u094D\u0915 \u0915\u0947 \u0932\u093F\u090F \u0909\u092A\u0932\u092C\u094D\u0927 \u092E\u093E\u0927\u094D\u092F\u092E\u094B\u0902 \u0915\u093E \u0909\u092A\u092F\u094B\u0917 \u0915\u0930\u0947\u0902\u0964',
+          'For public matters, event invitations, media enquiries or other official communication, use the available contact channels.'
+        )}
+        crumbLabel={t('\u0938\u0902\u092A\u0930\u094D\u0915', 'Contact')}
+        imageSrc="/assets/img/banner/Warm%20Orange%20Flowing%20Wave%20Banner.png"
+        mobileImageSrc="/assets/img/banner/blog%20banner%20mobile.png"
+        imageAlt=""
+        fitImageHeight
+        bannerClassName="contact-page-banner"
+      />
+      <img className="contact-banner-portrait" src="/assets/img/contact-portrait-shirt.png" alt={NAME(lang)} width={1024} height={1024} />
+      </div>
 
 
       <section id="contact-main" className="contact-main-section">

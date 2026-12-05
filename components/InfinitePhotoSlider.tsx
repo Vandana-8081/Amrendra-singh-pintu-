@@ -13,6 +13,7 @@ export default function InfinitePhotoSlider({ items, lang }: InfinitePhotoSlider
   const hi = lang === 'hi';
   const t = (a: string, b: string): string => (hi ? a : b);
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const dragStartX = useRef<number | null>(null);
   const total = items.length;
@@ -22,12 +23,25 @@ export default function InfinitePhotoSlider({ items, lang }: InfinitePhotoSlider
   };
 
   useEffect(() => {
+    if (total <= 1 || paused) return;
+    const reduce =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    const timer = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % total);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [total, paused]);
+
+  useEffect(() => {
     if (total === 0) return;
     const reduce =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth <= 680;
-    const stepX = isMobile ? 64 : 78;
+    const stepX = isMobile ? 68 : 84;
 
     items.forEach((_, i) => {
       const el = cardRefs.current[i];
@@ -40,7 +54,7 @@ export default function InfinitePhotoSlider({ items, lang }: InfinitePhotoSlider
       const abs = Math.abs(offset);
       const visible = abs <= 2;
       const xPercent = offset * stepX;
-      const scale = abs === 0 ? 1 : abs === 1 ? 0.85 : 0.7;
+      const scale = abs === 0 ? 1.06 : abs === 1 ? 0.84 : 0.68;
       const opacity = abs === 0 ? 1 : abs === 1 ? 0.86 : abs === 2 ? 0.42 : 0;
       const zIndex = 10 - abs * 2;
 
@@ -91,6 +105,10 @@ export default function InfinitePhotoSlider({ items, lang }: InfinitePhotoSlider
 
         <div
           className="inf-slider-stage"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
           onPointerDown={(e) => {
             dragStartX.current = e.clientX;
           }}

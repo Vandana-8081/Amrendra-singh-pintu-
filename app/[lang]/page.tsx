@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="wrap lead-profile-grid">
           <div className="lead-profile-copy">
             <h2 id="lead-profile-title" className="lead-profile-title rv">
-              {hi ? 'जनसेवा, संगठन और जनसंवाद' : <>Public service, organisation and<br />outreach</>}
+              {hi ? 'जनसेवा, संगठन और जनसंवाद' : <>Public service, organisation<br />and outreach</>}
             </h2>
             <div className="lead-profile-body">
               <p className="rv d1">

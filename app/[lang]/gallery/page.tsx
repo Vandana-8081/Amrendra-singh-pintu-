@@ -28,10 +28,11 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
           'वरिष्ठ अतिथियों के साथ सौजन्य भेंट, जनसेवा कार्यक्रम, संगठन बैठकें और ज़मीनी अभियानों की झलकियाँ।',
           'Photographs with senior leaders, public service programmes, organisational meetings and moments from the ground.'
         )}
-        imageSrc="/assets/img/banner/media%20banner%20desk.png"
+        imageSrc="/assets/img/banner/media%20banner%20desk.jpg.jpeg"
         imageAlt={t('???????? ?? ??????', 'Photos & Videos')}
-        mobileImageSrc="/assets/img/banner/media%20banner%20mobile.png"
+        mobileImageSrc="/assets/img/banner/media%20banner%20mobile.jpg.jpeg"
         artworkOnly
+        bannerClassName="media-page-banner"
       />
       <section id="photos" className="gallery-photos-section">
         <div className="wrap">

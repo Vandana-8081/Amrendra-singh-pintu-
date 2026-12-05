@@ -160,11 +160,10 @@ export default function Behaviors() {
         import('lenis'),
         import('gsap'),
         import('gsap/ScrollTrigger'),
-        import('gsap/SplitText'),
-      ]).then(async ([{ default: Lenis }, { default: gsap }, { ScrollTrigger }, { SplitText }]) => {
+      ]).then(async ([{ default: Lenis }, { default: gsap }, { ScrollTrigger }]) => {
         if (cancelled) return;
         gsapRef = gsap;
-        gsap.registerPlugin(ScrollTrigger, SplitText);
+        gsap.registerPlugin(ScrollTrigger);
 
         const lenisInstance = new Lenis({
           lerp: 0.085,
@@ -253,22 +252,16 @@ export default function Behaviors() {
           ).filter((el) => !el.closest(HERO_EXCLUSION) && (el.textContent || '').trim().length > 0);
 
           targets.forEach((el) => {
-            SplitText.create(el, {
-              type: 'lines',
-              autoSplit: true,
-              onSplit(self) {
-                return gsap.from(self.lines, {
-                  y: 22,
-                  opacity: 0,
-                  duration: 0.72,
-                  stagger: 0.075,
-                  ease: 'power3.out',
-                  scrollTrigger: {
-                    trigger: el,
-                    start: 'top 88%',
-                    once: true,
-                  },
-                });
+            gsap.from(el, {
+              y: 20,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
               },
             });
           });

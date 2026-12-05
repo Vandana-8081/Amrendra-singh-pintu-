@@ -205,6 +205,10 @@ export default async function About({ params }: { params: Promise<{ lang: string
               <small>{t('आगे पढ़ें', 'Explore')}</small>
               <h3>{t('तस्वीरें एवं वीडियो', 'Photos & Videos')} →</h3>
             </Link>
+            <Link href={path(lang, 'contact')} className="ed-nav-card">
+              <small>{t('सीधा संवाद', 'Connect')}</small>
+              <h3>{t('संपर्क करें', 'Contact')} →</h3>
+            </Link>
           </div>
         </div>
       </section>

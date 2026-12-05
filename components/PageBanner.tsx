@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { path, type Lang } from '../lib/site';
 
 interface PageBannerProps {
@@ -14,6 +15,7 @@ interface PageBannerProps {
   fitImageHeight?: boolean;
   showBreadcrumb?: boolean;
   bannerClassName?: string;
+  children?: ReactNode;
 }
 
 export default function PageBanner({
@@ -28,6 +30,7 @@ export default function PageBanner({
   fitImageHeight = false,
   showBreadcrumb = true,
   bannerClassName = '',
+  children,
 }: PageBannerProps) {
   const hi = lang === 'hi';
 
@@ -56,6 +59,7 @@ export default function PageBanner({
         <div className={artworkOnly ? 'sr-only' : 'pg-banner-copy'}>
           <h1>{title}</h1>
           <p className="pg-banner-sub">{subtitle}</p>
+          {children}
         </div>
       </div>
     </header>
