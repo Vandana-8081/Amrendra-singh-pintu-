@@ -25,8 +25,7 @@ export async function generateMetadata({
   const title = loc.seoTitle || `${loc.title} | ${NAME(lang)}`;
   const description = loc.seoDescription || loc.excerpt;
   const canonical = post.canonicalUrl || `${SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
-  const ogImg = post.ogImage || post.featuredImage || '/assets/img/g/g01.jpg';
-  const fullOg = ogImg.startsWith('http') ? ogImg : `${SITE_URL}${ogImg}`;
+  const fullOg = `${SITE_URL}/icon.png`;
 
   const hiUrl = `${SITE_URL}${path('hi', 'blogs')}/${post.slug}`;
   const enUrl = `${SITE_URL}${path('en', 'blogs')}/${post.slug}`;

@@ -23,7 +23,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
   const hiUrl = `${SITE_URL}${path('hi', 'updates')}/${item.slug}`;
   const enUrl = `${SITE_URL}${path('en', 'updates')}/${item.slug}`;
-  const ogImg = `${SITE_URL}${item.img}`;
+  const ogImg = `${SITE_URL}/icon.png`;
   return {
     title,
     description,
