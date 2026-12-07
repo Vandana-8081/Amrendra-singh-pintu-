@@ -161,7 +161,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
 
           <div className="about-journey-grid">
             <div className="about-journey-left">
-              <span className="about-j-label">{NAME(lang)}</span>
               <h3>{t('सार्वजनिक जीवन और भारतीय जनता पार्टी में', 'In public life and the Bharatiya Janata Party')}</h3>
               <ul className="about-j-table">
                 <li>
@@ -180,7 +179,6 @@ export default async function About({ params }: { params: Promise<{ lang: string
             </div>
 
             <div className="about-journey-card">
-              <span className="about-j-label">{t('संगठनात्मक योगदान', 'Organisational Contributions')}</span>
               <h3>{t('संघ एवं पार्टी के प्रति समर्पण', 'Commitment to Sangh & Party')}</h3>
               <p className="about-j-card-note">
                 {t('अमेठी में संगठन को सशक्त बनाने हेतु प्रमुख आर्थिक एवं संगठनात्मक योगदान।', 'Key organisational and financial contributions toward strengthening the movement in Amethi.')}
