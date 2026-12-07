@@ -147,6 +147,51 @@ export default async function About({ params }: { params: Promise<{ lang: string
         </aside>
       </div>
 
+      <section id="journey" aria-labelledby="journey-title" className="about-journey-band">
+        <div className="wrap">
+          <div className="about-journey-head">
+            <h2 id="journey-title">{t('राजनीतिक यात्रा', 'Political journey')}</h2>
+            <p className="lead">
+              {t(
+                'अमरेन्द्र सिंह ‘पिंटू’ भारतीय जनता पार्टी के संगठनात्मक अभियानों, सदस्यता विस्तार और जनप्रतिनिधित्व के माध्यम से अमेठी में सक्रिय हैं।',
+                "Amarendra Singh 'Pintu' is active in Amethi through Bharatiya Janata Party organisational campaigns, membership expansion and public representation."
+              )}
+            </p>
+          </div>
+
+          <div className="about-journey-grid">
+            <div className="about-journey-left">
+              <span className="about-j-label">{NAME(lang)}</span>
+              <h3>{t('सार्वजनिक जीवन और भारतीय जनता पार्टी में', 'In public life and the Bharatiya Janata Party')}</h3>
+              <ul className="about-j-table">
+                <li>
+                  <strong>{t('दल', 'Party')}</strong>
+                  <span>{t('भारतीय जनता पार्टी में सक्रिय तथा विभिन्न अभियानों एवं कार्यक्रमों में सहभागिता।', 'Active in the Bharatiya Janata Party and key party programmes.')}</span>
+                </li>
+                <li>
+                  <strong>{t('चुनावी अभियान', 'Election outreach')}</strong>
+                  <span>{t('अमेठी–सुल्तानपुर स्थानीय प्राधिकरण विधान परिषद चुनाव में भाजपा प्रत्याशी श्री शैलेन्द्र प्रताप सिंह जी के साथ चुनावी सभाओं एवं जनसंपर्क अभियानों में सक्रिय भूमिका।', 'Active role in rallies and outreach with BJP MLC candidate Shri Shailendra Pratap Singh Ji in Amethi–Sultanpur.')}</span>
+                </li>
+                <li>
+                  <strong>{t('पर्यावरण एवं सेवा', 'Environment & service')}</strong>
+                  <span>{t('“एक पेड़ माँ के नाम” अभियान के तहत वृहद स्तर पर वृक्षारोपण तथा पिछड़ी ग्रामसभाओं के विकास हेतु सरकारी योजनाओं का समन्वय।', 'Led large-scale plantation under “Ek Ped Maa Ke Naam” and coordinated welfare & rural development schemes.')}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="about-journey-card">
+              <span className="about-j-label">{t('संगठनात्मक योगदान', 'Organisational Contributions')}</span>
+              <h3>{t('संघ एवं पार्टी के प्रति समर्पण', 'Commitment to Sangh & Party')}</h3>
+              <p className="about-j-card-note">
+                {t('अमेठी में संगठन को सशक्त बनाने हेतु प्रमुख आर्थिक एवं संगठनात्मक योगदान।', 'Key organisational and financial contributions toward strengthening the movement in Amethi.')}
+              </p>
+
+              <JourneySteps items={orgContributions} />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <AboutMilestones lang={lang} />
 
       <section className="about-explore">
