@@ -107,13 +107,13 @@ export default async function About({ params }: { params: Promise<{ lang: string
             <div className="about-prose">
               <p>
                 {t(
-                  'वर्ष 2005 से 2010 तक उन्होंने जिला पंचायत सदस्य के रूप में क्षेत्रीय विकास एवं जनसमस्याओं के समाधान हेतु प्रभावी कार्य किया। इसके पश्चात वर्ष 2012 में वे ब्लॉक प्रमुख, अमेठी रहे और विकास कार्यों को प्राथमिकता दी।',
+                  'वर्ष 2005 से 2010 तक उन्होंने जिला पंचायत सदस्य के रूप में क्षेत्रीय विकास और जनसमस्याओं के समाधान के लिए कार्य किया। इसके बाद, वर्ष 2012 में उन्होंने ब्लॉक प्रमुख, अमेठी का दायित्व संभाला और क्षेत्र के विकास को प्राथमिकता दी।',
                   'From 2005 to 2010, he served as a Zila Panchayat Member, working on regional development and public grievances. In 2012, he served as Block Pramukh of Amethi, prioritising local infrastructure and development.'
                 )}
               </p>
               <p>
                 {t(
-                  'वर्ष 2015 से 2020 तक पत्नी श्रीमती शशी सिंह के ग्राम प्रधान कार्यकाल में उन्होंने ग्राम विकास और जनकल्याणकारी योजनाओं के सफल क्रियान्वयन में सक्रिय सहयोग प्रदान किया।',
+                  'वर्ष 2015 से 2020 तक उनकी पत्नी श्रीमती शशी सिंह ग्राम प्रधान रहीं। इस दौरान उन्होंने ग्राम विकास से जुड़े कार्यों और जनकल्याणकारी योजनाओं को आगे बढ़ाने में सक्रिय सहयोग दिया।',
                   'Between 2015 and 2020, he actively supported village development and welfare scheme implementation during his wife Smt. Shashi Singh’s tenure as Gram Pradhan.'
                 )}
               </p>
@@ -125,7 +125,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
             <div className="about-prose">
               <p>
                 {t(
-                  'सामाजिक कार्यों के माध्यम से वे क्षेत्र की जनता से सीधे जुड़े रहे हैं और भारतीय जनता पार्टी में सक्रिय हैं। कोरोना महामारी के समय परिवार सहित राशन, दवा व भोजन वितरण से लेकर निःशुल्क स्वास्थ्य शिविरों, कन्या विवाह सहयोग, गौसेवा और प्रत्येक मकर संक्रांति पर कंबल वितरण तक वे निरंतर सेवा में जुटे रहे हैं।',
+                  'सामाजिक कार्यों के माध्यम से वे हमेशा क्षेत्र की जनता के संपर्क में रहे हैं और भारतीय जनता पार्टी में सक्रिय भूमिका निभाते आए हैं। कोरोना महामारी के दौरान उन्होंने परिवार सहित जरूरतमंदों तक राशन, दवा और भोजन पहुँचाने का कार्य किया। इसके अलावा, निःशुल्क स्वास्थ्य शिविरों, कन्या विवाह में सहयोग, गौसेवा और प्रत्येक मकर संक्रांति पर कंबल वितरण जैसे कार्यों के माध्यम से वे निरंतर समाजसेवा में योगदान देते रहे हैं।',
                   'Through sustained social work, he remains directly connected with citizens and is active in the Bharatiya Janata Party—spanning COVID-19 relief, free health camps, daughter marriage support, gau-seva and annual winter blanket distribution.'
                 )}
               </p>

@@ -511,7 +511,7 @@ export const UPDATES: readonly UpdateItem[] = [
     place: ['वृद्धजन आवास, गौरीगंज', 'Vriddhashram, Gauriganj'],
     tag: ['जनसेवा', 'Service'],
     title: [
-      'जन्मदिन पर गौरीगंज वृद्धजन आवास में बुजुर्गों को सप्रेम भोजन व अंगवस्त्र भेंट',
+      'जन्मदिन पर गौरीगंज वृद्धजन आवास में बुजुर्गों को सप्रेम भोजन व वस्त्र भेंट',
       'Birthday outreach at Gauriganj old-age home with meal service and angavastra',
     ],
     summary: [
@@ -674,7 +674,7 @@ export const UPDATES: readonly UpdateItem[] = [
     place: ['खसरगंज–विशेश्वरगंज से कुंडा, बेंती', 'Khasarganj–Visheshwarganj to Kunda, Benti'],
     tag: ['जनसहभागिता', 'Community'],
     title: [
-      'श्रीमद् भागवत कथा समापन दिवस पर बस द्वारा श्रद्धालुओं के जत्थे की रवानगी',
+      'श्रीमद् भागवत कथा समापन दिवस पर बस द्वारा श्रद्धालुओं के समूह की रवानगी',
       'Sending off devotees by bus to Kunda, Benti for the Shrimad Bhagwat Katha conclusion',
     ],
     summary: [
