@@ -23,7 +23,7 @@ export default async function Greetings({ params }: { params: Promise<{ lang: st
         </picture>
         <div className="ecard-container">
           <div className="ecard-hero-inner">
-            <h1>{t('e-Card: अपने नाम से शुभकामनाएँ भेजें', 'e-Card: send greetings with your name')}</h1>
+            <h1>{t('ई-कार्ड: अपने नाम से शुभकामनाएँ भेजें', 'e-Card: send greetings with your name')}</h1>
             <p>
               {t(
                 'अवसर चुनें, अपना नाम और फ़ोटो जोड़ें, तथा कार्ड डाउनलोड करें या सीधे WhatsApp पर साझा करें।',

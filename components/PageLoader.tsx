@@ -100,8 +100,8 @@ export default function PageLoader(_props: { lang: Lang }) {
               <linearGradient id="preloaderTriOuter" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#f26b1d" stopOpacity="0.95" />
                 <stop offset="48%" stopColor="#ffbe5c" stopOpacity="0.72" />
-                <stop offset="82%" stopColor="#138808" stopOpacity="0.32" />
-                <stop offset="100%" stopColor="#138808" stopOpacity="0" />
+                <stop offset="82%" stopColor="#f8e6a4" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#f8e6a4" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
@@ -122,8 +122,8 @@ export default function PageLoader(_props: { lang: Lang }) {
               <linearGradient id="preloaderTriInner" x1="10%" y1="15%" x2="90%" y2="85%">
                 <stop offset="0%" stopColor="#f26b1d" />
                 <stop offset="35%" stopColor="#ffbe5c" />
-                <stop offset="68%" stopColor="#138808" />
-                <stop offset="100%" stopColor="#f26b1d" />
+                <stop offset="68%" stopColor="#f8e6a4" />
+                <stop offset="100%" stopColor="#c8500c" />
               </linearGradient>
             </defs>
             <circle

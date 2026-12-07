@@ -82,7 +82,7 @@ export const FB = 'https://www.facebook.com/45pintusingh';
 export const X = 'https://x.com/45pintusingh';
 export const IG = 'https://www.instagram.com/45pintusingh';
 export const LANGS: readonly Lang[] = ['hi', 'en'];
-export const PAGES: readonly PageKey[] = ['index', 'about', 'vision', 'seva', 'ideals', 'gallery', 'updates', 'blogs', 'news', 'greetings', 'contact'];
+export const PAGES: readonly PageKey[] = ['index', 'about', 'vision', 'seva', 'updates', 'blogs', 'news', 'greetings', 'ideals', 'gallery', 'contact'];
 
 export const NAV: Record<PageKey, LocalizedPair> = {
   index: ['होम', 'Home'],

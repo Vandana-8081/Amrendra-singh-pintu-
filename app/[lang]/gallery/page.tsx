@@ -22,16 +22,15 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
       <PageBanner
         lang={lang}
         crumbLabel={t('चित्र', 'Gallery')}
-        tag={t('फ़ोटो एवं वीडियो ', 'Photos & Videos')}
-        title={t('तस्वीरें और वीडियो', 'Photos & Videos')}
-        subtitle={t(
-          'वरिष्ठ अतिथियों के साथ सौजन्य भेंट, जनसेवा कार्यक्रम, संगठन बैठकें और ज़मीनी अभियानों की झलकियाँ।',
-          'Photographs with senior leaders, public service programmes, organisational meetings and moments from the ground.'
-        )}
+        tag={t('फोटो एवं वीडियो ', 'Photos & Videos')}
+        title={t('फोटो और वीडियो', 'Photos & Videos')}
+        mobileTitle={t('फोटो\nऔर\nवीडियो', 'Photos\n&\nVideos')}
+        subtitle=""
         imageSrc="/assets/img/banner/media%20banner%20desk.jpg.jpeg"
         imageAlt={t('???????? ?? ??????', 'Photos & Videos')}
         mobileImageSrc="/assets/img/banner/media%20banner%20mobile.jpg.jpeg"
         artworkOnly
+        showBreadcrumb={false}
         bannerClassName="media-page-banner"
       />
       <section id="photos" className="gallery-photos-section">

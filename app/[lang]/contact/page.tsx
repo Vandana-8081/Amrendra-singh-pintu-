@@ -27,7 +27,7 @@ export default async function Contact({ params }: { params: Promise<{ lang: stri
         )}
         crumbLabel={t('\u0938\u0902\u092A\u0930\u094D\u0915', 'Contact')}
         imageSrc="/assets/img/banner/Warm%20Orange%20Flowing%20Wave%20Banner.png"
-        mobileImageSrc="/assets/img/banner/blog%20banner%20mobile.png"
+        mobileImageSrc="/assets/img/banner/contact-banner-mobile.jpg"
         imageAlt=""
         fitImageHeight
         bannerClassName="contact-page-banner"

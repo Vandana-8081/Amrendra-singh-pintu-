@@ -5,6 +5,7 @@ import { SITE_URL, path, type Lang } from '../lib/site';
 interface PageBannerProps {
   lang: Lang;
   title: string;
+  mobileTitle?: string;
   subtitle: string;
   crumbLabel: string;
   imageSrc: string;
@@ -21,6 +22,7 @@ interface PageBannerProps {
 export default function PageBanner({
   lang,
   title,
+  mobileTitle,
   subtitle,
   crumbLabel,
   imageSrc,
@@ -74,8 +76,11 @@ export default function PageBanner({
           </ol>
         </nav>}
 
-        <div className={artworkOnly ? 'sr-only' : 'pg-banner-copy'}>
-          <h1>{title}</h1>
+        <div className={artworkOnly ? (bannerClassName === 'media-page-banner' ? 'pg-banner-art-copy' : 'sr-only') : 'pg-banner-copy'}>
+          <h1>
+            <span className={mobileTitle ? 'pg-banner-title-desktop' : undefined}>{title}</span>
+            {mobileTitle ? <span className="pg-banner-title-mobile">{mobileTitle}</span> : null}
+          </h1>
           <p className="pg-banner-sub">{subtitle}</p>
           {children}
         </div>
