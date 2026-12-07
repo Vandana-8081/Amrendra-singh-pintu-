@@ -777,8 +777,8 @@ main .wrap>*,main .sec-head>*,main .lead-profile-copy,main .meeting-body,main .a
 @media(max-width:767px){
   .ideals-hero{height:calc(100vw * 941 / 1672);aspect-ratio:1672/941;align-items:flex-start}
   .ideals-hero-picture img{object-fit:fill}
-  .ideals-hero .wrap{position:absolute;top:22%;left:50%;transform:translateX(-50%);text-align:center}
-  .ideals-page-title{font-size:clamp(2rem,8vw,3rem);text-align:center;padding-left:0}
+  .ideals-hero .wrap{position:absolute;top:24%;left:6%;width:auto;max-width:52%;transform:none;text-align:left}
+  .ideals-page-title{font-size:clamp(1.8rem,7.2vw,2.8rem);text-align:left;padding-left:0}
 }
 
 .ideals-section{background:#fbfaf7;padding:clamp(56px,7vw,96px) 0}
