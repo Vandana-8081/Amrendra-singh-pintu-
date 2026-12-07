@@ -38,7 +38,7 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
                   {lang === 'hi' ? 'सदस्य' : 'MEMBER'}
                 </span>
                 <span className="hero-banner-kicker-org">
-                  {lang === 'hi' ? 'भारतीय जनता पार्टी • अमेठी' : 'BHARATIYA JANATA PARTY'}
+                  {lang === 'hi' ? 'भारतीय जनता पार्टी • अमेठी' : 'BHARATIYA JANATA PARTY • AMETHI'}
                 </span>
               </div>
             </div>
