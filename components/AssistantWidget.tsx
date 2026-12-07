@@ -115,6 +115,7 @@ export default function AssistantWidget({ lang }: { lang: Lang }) {
       {!open && (
         <button
           type="button"
+          id="ai-assistant-launcher"
           className="ai-fab"
           onClick={() => setOpen(true)}
           aria-label={t('सहायक से पूछें', 'Ask Assistant')}

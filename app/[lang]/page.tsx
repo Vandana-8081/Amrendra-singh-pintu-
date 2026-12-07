@@ -7,6 +7,7 @@ import HomeJourneyTimeline from '../../components/HomeJourneyTimeline';
 import RecordCounterBand from '../../components/RecordCounterBand';
 import SectionWave from '../../components/SectionWave';
 import HomeHeroSlider from '../../components/HomeHeroSlider';
+import PublicPresenceSlider from '../../components/PublicPresenceSlider';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -18,7 +19,78 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
   const hi = lang === 'hi';
   const t = (a: string, b: string): string => (hi ? a : b);
-  const publicPhotos = G.filter((g) => ['g10', 'g30', 'g15', 'g32'].includes(g[0]));
+  const publicPhotos = [
+    {
+      id: 'presence-1',
+      src: '/assets/img/presence/slide-1.jpg',
+      caption: t('ग्राम सभा एवं जनसंपर्क कार्यक्रम में माताओं-बहनों से आत्मीय स्वागत व आशीर्वाद', 'Warm welcome and blessings from community women during a village outreach programme'),
+      width: 1024,
+      height: 768,
+    },
+    {
+      id: 'presence-2',
+      src: '/assets/img/presence/slide-2.jpg',
+      caption: t('नारी शक्ति समारोह एवं विधानसभा स्तरीय कार्यक्रम, जनपद अमेठी', 'Nari Shakti Samaroh and assembly-level programme in Amethi'),
+      width: 1024,
+      height: 768,
+    },
+    {
+      id: 'presence-3',
+      src: '/assets/img/presence/slide-3.jpg',
+      caption: t('तिरंगा यात्रा एवं जनसंपर्क के दौरान क्षेत्रवासियों के साथ पदयात्रा', 'Padayatra and public outreach march with citizens during Tiranga Yatra'),
+      width: 1024,
+      height: 683,
+    },
+    {
+      id: 'presence-4',
+      src: '/assets/img/presence/slide-4.jpg',
+      caption: t('अस्पताल में उपचाराधीन बुज़ुर्ग से भेंट कर कुशलक्षेम और स्वास्थ्य सहायता', 'Visiting an elderly resident in hospital to check on recovery and extend support'),
+      width: 1024,
+      height: 576,
+    },
+    {
+      id: 'presence-5',
+      src: '/assets/img/presence/slide-5.jpg',
+      caption: t('रक्षाबंधन एवं नारी सम्मान समारोह में बहनों को उपहार भेंट', 'Distributing gifts to sisters at a Raksha Bandhan and Nari Samman gathering'),
+      width: 1024,
+      height: 576,
+    },
+    {
+      id: 'presence-6',
+      src: '/assets/img/presence/slide-6.jpg',
+      caption: t('गाँव की चौपाल में क्षेत्रवासियों से सीधा जनसंवाद और समस्या-समाधान', 'Direct public dialogue with villagers at a local chaupal'),
+      width: 1024,
+      height: 576,
+    },
+    {
+      id: 'presence-7',
+      src: '/assets/img/presence/slide-7.jpg',
+      caption: t('ग्राम भ्रमण के दौरान कार्यकर्ताओं व स्थानीय नागरिकों से आत्मीय भेंट', 'Warm interaction with local residents and workers during a village visit'),
+      width: 1024,
+      height: 768,
+    },
+    {
+      id: 'presence-8',
+      src: '/assets/img/presence/slide-8.jpg',
+      caption: t('ग्रामवासियों व वरिष्ठ नागरिकों के बीच अनौपचारिक संवाद', 'Informal conversation with village elders and residents'),
+      width: 1024,
+      height: 768,
+    },
+    {
+      id: 'presence-9',
+      src: '/assets/img/presence/slide-9.jpg',
+      caption: t('बुज़ुर्ग सम्मान एवं सामुदायिक कार्यक्रम में वरिष्ठजनों का अभिनंदन', 'Felicitating senior citizens at a community elders’ honour programme'),
+      width: 1024,
+      height: 768,
+    },
+    {
+      id: 'presence-10',
+      src: '/assets/img/presence/slide-10.jpg',
+      caption: t('सामाजिक आयोजन में क्षेत्रवासियों व सहयोगियों के साथ सामूहिक उपस्थिति', 'With community members and associates at a social gathering'),
+      width: 1024,
+      height: 768,
+    },
+  ];
   return (
     <>
       <HomeHeroSlider name={NAME(lang)} lang={lang} />
@@ -140,16 +212,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </Link>
           </div>
 
-          <div className="public-presence-mosaic rv d1">
-            {publicPhotos.map((g) => {
-              const cap = g[4 + idx(lang)] as string;
-              return (
-                <figure key={g[0]} className="public-presence-card">
-                  <img src={`/assets/img/t/${g[0]}.jpg`} alt={cap} width={g[1]} height={g[2]} loading="lazy" />
-                </figure>
-              );
-            })}
-          </div>
+          <PublicPresenceSlider photos={publicPhotos} lang={lang} />
         </div>
       </section>
 

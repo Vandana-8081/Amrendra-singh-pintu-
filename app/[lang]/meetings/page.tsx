@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { NAME, type Lang } from '../../../lib/site';
+import { NAME, SITE_URL, type Lang } from '../../../lib/site';
+import { customPageMeta } from '../../../lib/meta';
 import { MeetingsSection } from '../../../components/Blocks';
 import PageBanner from '../../../components/PageBanner';
 
@@ -7,10 +8,21 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang: rawLang } = await params;
   const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
   const hi = lang === 'hi';
-  return {
-    title: hi ? `भेंट एवं संवाद – ${NAME(lang)}` : `Meetings & Dialogue – ${NAME(lang)}`,
-    description: hi ? 'सार्वजनिक जीवन से जुड़ी प्रमुख भेंट एवं संवाद।' : 'Key meetings and dialogues from public life.',
-  };
+  const hiUrl = `${SITE_URL}/meetings`;
+  const enUrl = `${SITE_URL}/en/meetings`;
+  return customPageMeta({
+    lang,
+    title: hi ? `अमरेन्द्र सिंह पिन्टू भेंट एवं जनसंवाद | ${NAME(lang)}` : `Amrendra Singh Pintu Public Meetings & Dialogue | ${NAME(lang)}`,
+    description: hi
+      ? 'वरिष्ठ नेतृत्व, जनप्रतिनिधियों और अमेठी के नागरिकों के साथ अमरेन्द्र सिंह पिन्टू की प्रमुख भेंट एवं जनसंवाद।'
+      : "Key courtesy meetings and public-interest dialogues of Amrendra Singh 'Pintu' with senior BJP leadership and Amethi citizens.",
+    url: hi ? hiUrl : enUrl,
+    hiUrl,
+    enUrl,
+    keywords: hi
+      ? ['अमरेंद्र सिंह जनसंपर्क', 'अमेठी जनसभा', 'अमेठी जनसंवाद', 'अमरेन्द्र सिंह पिन्टू भेंट']
+      : ['Amrendra Singh Pintu Public Meetings', 'Amethi Public Meeting', 'Amethi Jan Sampark', 'Amrendra Singh Pintu Public Interaction'],
+  });
 }
 
 export default async function MeetingsPage({ params }: { params: Promise<{ lang: string }> }) {

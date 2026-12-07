@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { VIDEOS, idx, path, type Lang } from '../lib/site';
+import DownloadLink from './DownloadLink';
 
 export default function Videos({ lang, home = false }: { lang: Lang; home?: boolean }) {
   const hi = lang === 'hi';
@@ -150,6 +151,11 @@ export default function Videos({ lang, home = false }: { lang: Lang; home?: bool
               className="video-modal-player"
             />
             <p className="video-modal-caption">{current.title[i]}</p>
+            <DownloadLink
+              href={current.src}
+              filename={current.src.split('/').pop() || 'video.mp4'}
+              label={t('वीडियो डाउनलोड करें', 'Download video')}
+            />
           </div>
         </div>
       )}

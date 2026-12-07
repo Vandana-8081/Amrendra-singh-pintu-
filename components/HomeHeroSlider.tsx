@@ -31,20 +31,28 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
             <img src="/assets/img/banner%20desk1.jpg.jpeg" alt={name} width={1920} height={800} fetchPriority="high" />
           </picture>
           <div className="hero-banner-copy" aria-hidden="true">
-            <p className="hero-banner-name">
-              <span className="hero-banner-line1">
-                {nameParts[0]}<span className="hero-banner-surname">{surname}</span>
-              </span>
-              {nickname ? (
-                <span className="hero-banner-line2">
-                  <span className="hero-banner-nickname">{nickname}</span>
+            <div className="hero-banner-kicker">
+              <span className="hero-banner-kicker-bar" />
+              <div className="hero-banner-kicker-text">
+                <span className="hero-banner-kicker-role">
+                  {lang === 'hi' ? 'सदस्य' : 'MEMBER'}
                 </span>
-              ) : (
-                nameTail && <span className="hero-banner-line2">{nameTail}</span>
-              )}
+                <span className="hero-banner-kicker-org">
+                  {lang === 'hi' ? 'भारतीय जनता पार्टी • अमेठी' : 'BHARATIYA JANATA PARTY'}
+                </span>
+              </div>
+            </div>
+            <p className="hero-banner-name">
+              <span className="hero-banner-line1">{nameParts[0].trim()}</span>
+              <span className="hero-banner-line2">
+                <span className="hero-banner-surname">{surname}</span>
+                {nickname ? (
+                  <> <span className="hero-banner-nickname">{nickname}</span></>
+                ) : (
+                  nameTail && ` ${nameTail.trim()}`
+                )}
+              </span>
             </p>
-            <p className="hero-banner-tagline">{lang === 'hi' ? 'भारतीय जनता पार्टी के सदस्य' : 'Member of the Bharatiya Janata Party'}</p>
-            <p className="hero-banner-subtagline">{lang === 'hi' ? 'जनकल्याण एवं सामाजिक विकास के प्रति समर्पित।' : 'Dedicated to public welfare and social development.'}</p>
           </div>
         </SwiperSlide>
         <SwiperSlide className="hero-banner-3d-slide">

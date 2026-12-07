@@ -20,6 +20,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  const extraStaticSlugs = ['meetings', 'videos'];
+  const extraEntries: MetadataRoute.Sitemap = extraStaticSlugs.flatMap((slug) =>
+    LANGS.map((l) => ({
+      url: `${SITE_URL}${l === 'en' ? '/en' : ''}/${slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+      alternates: {
+        languages: {
+          hi: `${SITE_URL}/${slug}`,
+          en: `${SITE_URL}/en/${slug}`,
+        },
+      },
+    })),
+  );
+
   const updateEntries: MetadataRoute.Sitemap = UPDATES.flatMap((u) =>
     LANGS.map((l) => ({
       url: `${SITE_URL}${l === 'en' ? '/en' : ''}/updates/${u.slug}`,
@@ -51,5 +67,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...staticEntries, ...updateEntries, ...blogEntries];
+  return [...staticEntries, ...extraEntries, ...updateEntries, ...blogEntries];
 }

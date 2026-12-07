@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { path, type Lang } from '../lib/site';
+import { SITE_URL, path, type Lang } from '../lib/site';
 
 interface PageBannerProps {
   lang: Lang;
@@ -33,9 +33,27 @@ export default function PageBanner({
   children,
 }: PageBannerProps) {
   const hi = lang === 'hi';
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: hi ? 'मुख्य पृष्ठ' : 'Home',
+        item: `${SITE_URL}${path(lang, 'index')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: crumbLabel,
+      },
+    ],
+  };
 
   return (
     <header className={`pg-banner${artworkOnly ? ' pg-banner-art-only' : ''}${fitImageHeight ? ' pg-banner-fit-image' : ''}${bannerClassName ? ` ${bannerClassName}` : ''}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <picture className={artworkOnly ? 'pg-banner-picture' : undefined}>
         {mobileImageSrc ? <source media="(max-width: 767px)" srcSet={mobileImageSrc} /> : null}
         <img src={imageSrc} alt={imageAlt} className="pg-banner-bg" fetchPriority="high" />

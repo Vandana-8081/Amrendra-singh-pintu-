@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LANGS, NAME, SITE_URL, UPDATES, path, tr, type Lang } from '../../../../lib/site';
+import DownloadLink from '../../../../components/DownloadLink';
 
 export const dynamicParams = false;
 
@@ -70,14 +71,36 @@ export default async function UpdateDetailPage({
   const updateUrl = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
   const newsArticleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: tr(lang, item.title),
-    description: tr(lang, item.summary),
-    image: [`${SITE_URL}${item.img}`],
-    datePublished: item.dateISO,
-    author: { '@type': 'Person', name: NAME(lang) },
-    mainEntityOfPage: updateUrl,
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        headline: tr(lang, item.title),
+        description: tr(lang, item.summary),
+        image: [`${SITE_URL}${item.img}`],
+        datePublished: item.dateISO,
+        author: { '@type': 'Person', name: NAME(lang) },
+        mainEntityOfPage: updateUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('होम', 'Home'), item: `${SITE_URL}${path(lang, 'index')}` },
+          { '@type': 'ListItem', position: 2, name: t('अपडेट्स', 'Updates'), item: `${SITE_URL}${path(lang, 'updates')}` },
+          { '@type': 'ListItem', position: 3, name: tr(lang, item.title), item: updateUrl },
+        ],
+      },
+    ],
   };
+  const articleText = [
+    tr(lang, item.title),
+    `${tr(lang, item.date)} · ${tr(lang, item.place)}`,
+    '',
+    tr(lang, item.summary),
+    ...item.details.map((paragraph) => tr(lang, paragraph)),
+    '',
+    updateUrl,
+  ].join('\n\n');
+  const articleDownload = `data:text/plain;charset=utf-8,${encodeURIComponent(articleText)}`;
 
   return (
     <>
@@ -117,6 +140,11 @@ export default async function UpdateDetailPage({
                 <p key={i}>{tr(lang, para)}</p>
               ))}
               <div className="foot-links">
+                <DownloadLink
+                  href={articleDownload}
+                  filename={`${item.slug}.txt`}
+                  label={t('खबर डाउनलोड करें', 'Download news')}
+                />
                 <Link className="link-arrow" href={path(lang, 'updates')}>
                   ← {t('सभी अपडेट्स पर वापस जाएँ', 'Back to all updates')}
                 </Link>

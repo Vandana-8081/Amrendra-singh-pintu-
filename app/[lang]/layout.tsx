@@ -4,6 +4,7 @@ import './../globals.css';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import Behaviors from '../../components/Behaviors';
+import PageLoader from '../../components/PageLoader';
 import AssistantWidget from '../../components/AssistantWidget';
 import { LANGS, SITE_URL, EMAIL, FB, X, IG, type Lang } from '../../lib/site';
 
@@ -75,10 +76,11 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Karma:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Cormorant+Garamond:wght@500;600;700&family=Karma:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
+        <PageLoader lang={lang} />
         <a className="skip" href="#main">{lang === 'hi' ? 'मुख्य सामग्री पर जाएँ' : 'Skip to content'}</a>
         <Header lang={lang} />
         <main id="main">{children}</main>

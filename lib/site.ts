@@ -99,40 +99,110 @@ export const NAV: Record<PageKey, LocalizedPair> = {
 };
 
 export const TITLE: Record<PageKey, LocalizedPair> = {
-  index: ['होम – भाजपा, 186 विधानसभा अमेठी', 'Home – BJP, Amethi Assembly 186'],
-  about: ['परिचय और सफ़र', 'About & Journey'],
-  vision: ['विज़न – अमेठी के लिए', 'Vision for Amethi'],
-  seva: ['जनजीवन एवं जनसेवा', 'Public Life'],
-  ideals: ['हमारे आदर्श', 'Our Ideals'],
-  gallery: ['फोटो गैलरी', 'Photo gallery'],
-  updates: ['अपडेट्स एवं गतिविधियाँ', 'Updates & Activities'],
-  blogs: ['विचार एवं ब्लॉग', 'Thoughts & Blogs'],
-  news: ['समाचार', 'News'],
-  greetings: ['शुभकामना e-Card', 'Greeting e-Card'],
-  contact: ['संपर्क और अभियान से जुड़ें', 'Contact & join'],
+  index: [
+    'अमरेन्द्र सिंह पिन्टू अमेठी – भाजपा नेता एवं जनसेवा',
+    'Amrendra Singh Pintu Amethi – BJP Leader & Public Service',
+  ],
+  about: [
+    'अमरेन्द्र सिंह पिन्टू जीवन परिचय एवं राजनीतिक सफर',
+    'Amrendra Singh Pintu Biography & Political Profile',
+  ],
+  vision: [
+    'अमेठी ग्रामीण विकास एवं जनकल्याण विज़न',
+    'Vision for Rural Development & Public Welfare in Amethi',
+  ],
+  seva: [
+    'अमेठी में जनसेवा, स्वास्थ्य शिविर व सामाजिक कार्य',
+    'Amrendra Singh Pintu Social Work & Public Service in Amethi',
+  ],
+  ideals: [
+    'आदर्श, राष्ट्रवाद व अंत्योदय प्रेरणा',
+    'Ideals, Nationalism & Antyodaya Inspiration',
+  ],
+  gallery: [
+    'अमरेन्द्र सिंह पिन्टू फोटो गैलरी एवं कार्यक्रम',
+    'Amrendra Singh Pintu Photos, Events & Gallery',
+  ],
+  updates: [
+    'अमेठी जनसंपर्क, ताज़ा अपडेट्स व गतिविधियाँ',
+    'Amrendra Singh Pintu BJP Activities & Amethi Updates',
+  ],
+  blogs: [
+    'अमेठी सामाजिक विकास, विचार एवं ब्लॉग',
+    'Amethi Social Development, Thoughts & Blogs',
+  ],
+  news: [
+    'अमरेन्द्र सिंह पिन्टू समाचार एवं मीडिया कवरेज',
+    'Amrendra Singh Pintu News & Press Coverage',
+  ],
+  greetings: [
+    'शुभकामना ई-कार्ड बनाएँ',
+    'Create Greeting e-Card',
+  ],
+  contact: [
+    'अमरेन्द्र सिंह पिन्टू संपर्क एवं कार्यालय',
+    'Amrendra Singh Pintu Contact & Office Amethi',
+  ],
 };
 
 export const DESC: Record<PageKey, LocalizedPair> = {
-  index: ["अमरेंद्र सिंह 'पिन्टू' – भाजपा, 186 विधानसभा अमेठी। जनसेवा, नारी सम्मान और मतदाता जागरूकता के कार्य, फोटो गैलरी, समाचार और शुभकामना e-Card।", "Amarendra Singh 'Pintu' – BJP, Amethi (Assembly 186). Public service, women's honour and voter awareness work, photo gallery, news and greeting e-cards."],
-  about: ["अमरेंद्र सिंह 'पिन्टू' का परिचय और अमेठी में उनके सार्वजनिक जीवन का सफ़र।", "About Amarendra Singh 'Pintu' and his public journey in Amethi."],
-  vision: ["अमेठी (186) के लिए अमरेंद्र सिंह 'पिन्टू' की प्राथमिकताएँ: जनसेवा, नारी सम्मान, मतदाता जागरूकता, संगठन और विकास।", "Amarendra Singh 'Pintu's priorities for Amethi (186): service, women's honour, voter awareness, organisation and development."],
-  seva: ['जनसेवा अभियान, कंबल-शॉल वितरण, नारी सम्मान समारोह और मतदाता जोड़ो अभियान – अमेठी में किए गए कार्य।', "Janseva drives, blanket distribution, women's honour events and voter registration drives in Amethi."],
-  ideals: ["राष्ट्र प्रथम, अंत्योदय और संगठन – अमरेंद्र सिंह 'पिन्टू' के प्रेरणास्रोत और आदर्श।", "Nation first, Antyodaya and organisation – the ideals and thinkers inspiring Amarendra Singh 'Pintu'."],
-  gallery: ["अमरेंद्र सिंह 'पिन्टू' की फोटो गैलरी – सौजन्य भेंट, जनसेवा, कार्यक्रम और संगठन।", "Photo gallery of Amarendra Singh 'Pintu' – meetings, service work, programmes and organisation."],
-  updates: ["अमेठी (186) में अमरेंद्र सिंह 'पिन्टू' की ताज़ा गतिविधियाँ, जनसंवाद, सेवा संकल्प अभियान और सामाजिक कार्यक्रम।", "Latest activities, public outreach, Sewa Sankalp drives and community programmes of Amarendra Singh 'Pintu' in Amethi."],
-  blogs: ['जनसेवा, विकास, जनसंपर्क और जनहित से जुड़े विचार एवं लेख।', 'Thoughts and articles on public service, development, outreach, and public welfare.'],
-  news: ["अमरेंद्र सिंह 'पिन्टू' से जुड़े समाचार और मीडिया कवरेज।", "News and media coverage of Amarendra Singh 'Pintu'."],
-  greetings: ["अमरेंद्र सिंह 'पिन्टू' की ओर से शुभकामना e-Card बनाएँ: समर्थक कार्ड, त्योहार और जन्मदिन।", 'Create a greeting e-card: supporter card, festival and birthday wishes.'],
-  contact: ["अमरेंद्र सिंह 'पिन्टू' से संपर्क करें या अभियान से जुड़ें।", "Contact Amarendra Singh 'Pintu' or join the campaign."],
+  index: [
+    "अमरेन्द्र सिंह 'पिन्टू' की आधिकारिक वेबसाइट – भाजपा, 186 विधानसभा अमेठी (उत्तर प्रदेश)। जीवन परिचय, जनसेवा, कंबल वितरण, स्वास्थ्य शिविर, नारी सम्मान और मतदाता जागरूकता अभियान।",
+    "Official website of Amrendra Singh 'Pintu' – BJP leader and social worker in Amethi, Uttar Pradesh. Explore his biography, public service, free medical camps, women empowerment and voter awareness initiatives.",
+  ],
+  about: [
+    "अमरेन्द्र सिंह 'पिन्टू' का जीवन परिचय, शिक्षा, पारिवारिक पृष्ठभूमि और अमेठी में राजनीतिक सफर – जिला पंचायत सदस्य (2005–2010), पूर्व ब्लॉक प्रमुख अमेठी (2012) एवं भाजपा संगठन कार्य।",
+    "Read the biography, education, family background and political journey of Amrendra Singh 'Pintu' in Amethi – former District Panchayat Member, former Block Pramukh Amethi and BJP leader.",
+  ],
+  vision: [
+    "अमेठी (186) में ग्रामीण विकास, जनसेवा, महिला सशक्तिकरण, युवा मतदाता जागरूकता और सरकारी जनकल्याणकारी योजनाओं के लिए अमरेन्द्र सिंह 'पिन्टू' की प्रमुख प्राथमिकताएँ।",
+    "Amrendra Singh 'Pintu's priorities for Amethi Assembly (186): rural development, social welfare, women empowerment, booth-level voter awareness and government scheme outreach.",
+  ],
+  seva: [
+    'अमेठी में सामाजिक सहायता और जनसेवा कार्य: कोरोना काल में निःशुल्क राशन वितरण, ग्रामीण स्वास्थ्य शिविर, कंबल वितरण, गरीब कन्याओं के विवाह में सहायता और मातृशक्ति सम्मान।',
+    'Amrendra Singh Pintu social work in Amethi: free ration distribution, free medical camps, winter blanket distribution, marriage assistance for poor families, women empowerment and rural utilities.',
+  ],
+  ideals: [
+    "राष्ट्र प्रथम, अंत्योदय और मज़बूत संगठन – अमरेन्द्र सिंह 'पिन्टू' के आदर्श और प्रेरणास्रोत।",
+    "Nation first, Antyodaya and strong organisation – ideals and thinkers inspiring Amrendra Singh 'Pintu' in public life.",
+  ],
+  gallery: [
+    "अमरेन्द्र सिंह 'पिन्टू' की फोटो गैलरी – अमेठी जनसभा, सौजन्य भेंट, जनसेवा अभियान, कंबल वितरण और संगठन गतिविधियों की तस्वीरें।",
+    "Explore Amrendra Singh 'Pintu' photos from Amethi public meetings, social welfare drives, blanket distribution, women honour programmes and BJP organisational events.",
+  ],
+  updates: [
+    "अमेठी में अमरेन्द्र सिंह 'पिन्टू' के ताज़ा जनसंपर्क, जनसंवाद, भाजपा सदस्यता अभियान, आंगनवाड़ी व आशा कार्यकर्ता सम्मान और ग्रामीण विकास अपडेट्स।",
+    "Latest updates on Amrendra Singh Pintu BJP activities in Amethi: Jan Sampark, public meetings, voter registration awareness, women health drives and rural outreach.",
+  ],
+  blogs: [
+    'अमेठी सामाजिक विकास, प्रधानमंत्री आवास योजना (PMAY-U 2.0), ग्रामीण विकास, मतदाता जागरूकता और महिला सशक्तिकरण पर विचार एवं लेख।',
+    'Read articles on Amethi social development, PM Awas Yojana (PMAY-U 2.0), rural infrastructure, women welfare and youth voter awareness.',
+  ],
+  news: [
+    "अमरेन्द्र सिंह 'पिन्टू' से जुड़े प्रमुख समाचार, प्रेस कतरनें और अमेठी जनसेवा मीडिया कवरेज।",
+    "News reports, newspaper clippings and media coverage of Amrendra Singh 'Pintu's public service in Amethi.",
+  ],
+  greetings: [
+    "अमरेन्द्र सिंह 'पिन्टू' की ओर से समर्थक कार्ड, पर्व और जन्मदिन शुभकामना ई-कार्ड बनाएँ और डाउनलोड करें।",
+    "Create and download personalised supporter, festival and birthday greeting e-cards for Amrendra Singh 'Pintu'.",
+  ],
+  contact: [
+    "अमेठी (रामगढ़) एवं लखनऊ में अमरेन्द्र सिंह 'पिन्टू' से संपर्क करें, जनसमस्याओं के समाधान या जनसेवा अभियान से जुड़ें।",
+    "Contact Amrendra Singh 'Pintu' in Amethi (Ramgarh) or Lucknow for public grievance assistance, meetings or community initiatives.",
+  ],
 };
 
 // Gallery ORDER MATTERS: featured photo first, then leaders/guests, then programmes, then the rest.
 // [id, width, height, category, caption_hi, caption_en]  – captions only describe what is visible. Add names when confirmed.
 export const G: readonly GalleryItem[] = [
   ['g01', 1600, 1065, 'leaders', 'सौजन्य भेंट', 'Courtesy meeting'],
+  ['g002', 1448, 1086, 'leaders', 'स्वागत-सम्मान एवं भेंट', 'Welcome & courtesy meeting'],
+  ['g33', 1024, 953, 'leaders', 'सौजन्य भेंट एवं सम्मान', 'Courtesy meeting & honour'],
+  ['g003', 691, 525, 'leaders', 'सौजन्य भेंट एवं स्वागत', 'Courtesy meeting & welcome'],
   ['g02', 589, 613, 'leaders', 'स्वागत-सम्मान', 'Welcome & honour'],
   ['g03', 1043, 1095, 'leaders', 'सौजन्य भेंट', 'Courtesy meeting'],
   ['g04', 914, 1280, 'leaders', 'स्वागत-सम्मान', 'Welcome & honour'],
+  ['g002 (2)', 1086, 1219, 'org', 'संगठन के साथियों के साथ', 'With party colleagues'],
   ['g05', 1278, 1600, 'org', 'संगठन के साथियों के साथ', 'With party colleagues'],
   ['g06', 336, 639, 'leaders', 'स्वागत-सम्मान', 'Welcome & honour'],
   ['g07', 870, 718, 'leaders', 'माल्यार्पण से स्वागत', 'Garland welcome'],

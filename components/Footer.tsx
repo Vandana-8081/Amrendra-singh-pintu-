@@ -38,7 +38,26 @@ export default function Footer({ lang }: { lang: Lang }) {
             </li>
           </ul></div>
         </div>
-        <div className="legal"><span>© 2026 {NAME(lang)}</span><span>{hi ? 'वेबसाइट निर्माण:' : 'Website by'} <a href="https://praibadvisors.com" target="_blank" rel="noopener">PRAIB Advisors LLP</a></span></div>
+        <div className="legal">
+          <span>© 2026 {NAME(lang)}</span>
+          <a
+            href="https://praibadvisors.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-partner-pill"
+          >
+            <span className="footer-partner-copy">
+              <span className="footer-partner-kicker">DIGITAL EXPERIENCE PARTNER</span>
+              <span className="footer-partner-name">PRAIB Advisors LLP</span>
+            </span>
+            <span className="footer-partner-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );

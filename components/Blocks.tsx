@@ -32,7 +32,16 @@ export function NewsCards({ lang }: { lang: Lang }) {
     <article className="card news rv" key={i}>
       <div className="src">{tr(lang, n.src)}</div>
       <div><time className="note">{tr(lang, n.date)}</time><h3>{tr(lang, n.title)}</h3><p>{tr(lang, n.text)}</p>
-        <p><a className="more" href={n.url} target="_blank" rel="noopener">{lang === 'hi' ? 'पूरी खबर पढ़ें' : 'Read the full report'} ↗</a></p></div>
+        <p><a className="more" href={n.url} target="_blank" rel="noopener">{lang === 'hi' ? 'पूरी खबर पढ़ें' : 'Read the full report'} ↗</a></p>
+        <a
+          className="download-pill"
+          href={`data:text/plain;charset=utf-8,${encodeURIComponent(`${tr(lang, n.title)}\n\n${tr(lang, n.text)}\n\n${n.url}`)}`}
+          download={`news-${i + 1}.txt`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 20h14v-2H5v2ZM11 3h2v8.17l2.59-2.58L17 10l-5 5-5-5 1.41-1.41L11 11.17V3Z" /></svg>
+          <span>{lang === 'hi' ? 'खबर का सार डाउनलोड करें' : 'Download news summary'}</span>
+        </a>
+      </div>
     </article>
   ));
 }

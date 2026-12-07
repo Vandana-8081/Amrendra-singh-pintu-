@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Lang } from '../lib/site';
+import DownloadLink from './DownloadLink';
 
 interface PressItem {
   img: string;
@@ -359,6 +360,13 @@ export default function PressClippings({ lang }: { lang: Lang }) {
           <p>
             {hi ? activeItem.sourceHi : activeItem.sourceEn} · {hi ? activeItem.titleHi : activeItem.titleEn}
           </p>
+          <DownloadLink
+            href={activeItem.img}
+            filename={`news-clipping-${(activeIdx ?? 0) + 1}.jpg`}
+            label={t('समाचार डाउनलोड करें', 'Download news clipping')}
+            overlay
+            onClick={(e) => e.stopPropagation()}
+          />
           <button
             className="nx"
             type="button"

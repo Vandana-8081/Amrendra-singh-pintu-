@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { G, idx, type GalleryItem, type Lang } from '../lib/site';
+import DownloadLink from './DownloadLink';
 
 type GalleryFilter = 'all' | 'leaders' | 'seva' | 'prog' | 'org';
 
@@ -47,7 +48,17 @@ export default function Gallery({ lang }: { lang: Lang }) {
       <div className={`lb${open ? ' on' : ''}`} role="dialog" aria-label="Photo viewer" onClick={(e) => { if (e.target === e.currentTarget) setCur(null); }}>
         <button className="x" aria-label="Close" onClick={() => setCur(null)}>×</button>
         <button className="pv" aria-label="Previous" onClick={() => setCur(cur === null ? 0 : (cur + vis.length - 1) % vis.length)}>‹</button>
-        {open ? <><img src={`/assets/img/g/${open[0]}.jpg`} alt={cap(open)} /><p>{cap(open)}</p></> : null}
+        {open ? <>
+          <img src={`/assets/img/g/${open[0]}.jpg`} alt={cap(open)} />
+          <p>{cap(open)}</p>
+          <DownloadLink
+            href={`/assets/img/g/${open[0]}.jpg`}
+            filename={`${open[0]}.jpg`}
+            label={hi ? 'फोटो डाउनलोड करें' : 'Download photo'}
+            overlay
+            onClick={(e) => e.stopPropagation()}
+          />
+        </> : null}
         <button className="nx" aria-label="Next" onClick={() => setCur(cur === null ? 0 : (cur + 1) % vis.length)}>›</button>
       </div>
     </>

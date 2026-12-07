@@ -76,17 +76,29 @@ export default async function BlogDetailPage({
   const shareUrl = `${SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: loc.title,
-    description: loc.seoDescription || loc.excerpt,
-    image: post.featuredImage ? `${SITE_URL}${post.featuredImage}` : undefined,
-    datePublished: post.publishedAt || post.createdAt,
-    dateModified: post.updatedAt,
-    author: {
-      '@type': 'Person',
-      name: loc.author || NAME(lang),
-    },
-    mainEntityOfPage: shareUrl,
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: loc.title,
+        description: loc.seoDescription || loc.excerpt,
+        image: post.featuredImage ? `${SITE_URL}${post.featuredImage}` : undefined,
+        datePublished: post.publishedAt || post.createdAt,
+        dateModified: post.updatedAt,
+        author: {
+          '@type': 'Person',
+          name: loc.author || NAME(lang),
+        },
+        mainEntityOfPage: shareUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: `${SITE_URL}${path(lang, 'index')}` },
+          { '@type': 'ListItem', position: 2, name: hi ? 'विचार एवं ब्लॉग' : 'Blogs', item: `${SITE_URL}${path(lang, 'blogs')}` },
+          { '@type': 'ListItem', position: 3, name: loc.title, item: shareUrl },
+        ],
+      },
+    ],
   };
 
   return (
