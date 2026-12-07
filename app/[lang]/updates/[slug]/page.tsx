@@ -24,7 +24,7 @@ export async function generateMetadata({
   const url = `${META_SITE_URL}${path(lang, 'updates')}/${item.slug}`;
   const hiUrl = `${META_SITE_URL}${path('hi', 'updates')}/${item.slug}`;
   const enUrl = `${META_SITE_URL}${path('en', 'updates')}/${item.slug}`;
-  const ogImg = `${META_SITE_URL}/social-share.jpg`;
+  const ogImg = `${META_SITE_URL}/assets/img/portrait-formal.jpg`;
   return {
     title,
     description,
@@ -40,7 +40,7 @@ export async function generateMetadata({
       url,
       locale: lang === 'hi' ? 'hi_IN' : 'en_IN',
       publishedTime: item.dateISO,
-      images: [{ url: ogImg, width: 1200, height: 1200, alt: NAME(lang) }],
+      images: [{ url: ogImg, width: 1000, height: 1196, alt: NAME(lang) }],
     },
     twitter: {
       card: 'summary_large_image',

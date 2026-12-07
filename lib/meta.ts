@@ -79,7 +79,7 @@ export function customPageMeta({
   hiUrl,
   enUrl,
   keywords,
-  ogImage = `${META_SITE_URL}/social-share.jpg`,
+  ogImage = `${META_SITE_URL}/assets/img/portrait-formal.jpg`,
 }: {
   lang: Lang;
   title: string;
@@ -118,8 +118,8 @@ export function customPageMeta({
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 1200,
+          width: 1000,
+          height: 1196,
           alt: NAME(lang),
         },
       ],

@@ -26,7 +26,7 @@ export async function generateMetadata({
   const title = loc.seoTitle || `${loc.title} | ${NAME(lang)}`;
   const description = loc.seoDescription || loc.excerpt;
   const canonical = post.canonicalUrl || `${META_SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
-  const fullOg = `${META_SITE_URL}/social-share.jpg`;
+  const fullOg = `${META_SITE_URL}/assets/img/portrait-formal.jpg`;
 
   const hiUrl = `${META_SITE_URL}${path('hi', 'blogs')}/${post.slug}`;
   const enUrl = `${META_SITE_URL}${path('en', 'blogs')}/${post.slug}`;
@@ -46,7 +46,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       locale: lang === 'hi' ? 'hi_IN' : 'en_IN',
-      images: [{ url: fullOg, width: 1200, height: 1200, alt: NAME(lang) }],
+      images: [{ url: fullOg, width: 1000, height: 1196, alt: NAME(lang) }],
       publishedTime: post.publishedAt || post.createdAt,
       authors: [loc.author],
     },
