@@ -106,7 +106,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="rv d1">
                 {t(
                   'अमरेन्द्र सिंह ‘पिंटू’ भारतीय जनता पार्टी से जुड़े हुए हैं और अमेठी विधानसभा (186) में जनसेवा एवं संगठनात्मक गतिविधियों के माध्यम से सक्रिय भूमिका निभाते रहे हैं। क्षेत्र के नागरिकों से निरंतर संवाद स्थापित करते हुए उन्होंने सामाजिक दायित्वों और जनकल्याण से जुड़े अनेक कार्यों में सहभागिता की है।',
-                  "Amarendra Singh 'Pintu' is associated with the Bharatiya Janata Party and has remained active in Amethi Assembly (186) through public service and organisational initiatives. Maintaining continuous dialogue with citizens, he has participated in numerous efforts centred on social concern and public welfare."
+                  "Amrendra Singh 'Pintu' is associated with the Bharatiya Janata Party and has remained active in Amethi Assembly (186) through public service and organisational initiatives. Maintaining continuous dialogue with citizens, he has participated in numerous efforts centred on social concern and public welfare."
                 )}
               </p>
               <p className="rv d2">

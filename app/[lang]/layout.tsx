@@ -15,9 +15,9 @@ export function generateStaticParams(): Array<{ lang: Lang }> {
 }
 export const metadata: Metadata = {
   metadataBase: new URL(META_SITE_URL),
-  authors: [{ name: "अमरेंद्र सिंह 'पिन्टू' (Amarendra Singh Pintu)", url: META_SITE_URL }],
-  creator: "Amarendra Singh 'Pintu'",
-  publisher: "Amarendra Singh 'Pintu'",
+  authors: [{ name: "अमरेंद्र सिंह 'पिन्टू' (Amrendra Singh Pintu)", url: META_SITE_URL }],
+  creator: "Amrendra Singh 'Pintu'",
+  publisher: "Amrendra Singh 'Pintu'",
   robots: {
     index: true,
     follow: true,
@@ -32,7 +32,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${META_SITE_URL}/#person`,
       name: "अमरेंद्र सिंह 'पिन्टू'",
-      alternateName: ['Amarendra Singh Pintu', 'Amrendra Singh Pintu', 'अमरेंद्र सिंह पिंटू', 'Pintu Singh Amethi'],
+      alternateName: ['Amrendra Singh Pintu', 'अमरेंद्र सिंह पिंटू', 'Pintu Singh Amethi'],
       jobTitle: 'Politician & Social Worker',
       description: 'Member of Bharatiya Janata Party active in Amethi Assembly (186) through public service, social welfare and organisational outreach.',
       affiliation: { '@type': 'Organization', name: 'भारतीय जनता पार्टी (Bharatiya Janata Party)' },
@@ -56,7 +56,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${META_SITE_URL}/#website`,
       url: META_SITE_URL,
-      name: "अमरेंद्र सिंह 'पिन्टू' | Amarendra Singh 'Pintu'",
+      name: "अमरेंद्र सिंह 'पिन्टू' | Amrendra Singh 'Pintu'",
       inLanguage: ['hi-IN', 'en-IN'],
       publisher: { '@id': `${META_SITE_URL}/#person` },
     },

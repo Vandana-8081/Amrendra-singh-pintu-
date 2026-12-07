@@ -269,7 +269,7 @@ export const MEETINGS: readonly MeetingItem[] = [
     img: '/assets/img/g/g01.jpg',
     width: 1600,
     height: 1065,
-    alt: ["माननीय रक्षा मंत्री श्री राजनाथ सिंह जी के साथ भेंट के दौरान अमरेंद्र सिंह 'पिन्टू'", "Amarendra Singh 'Pintu' during a meeting with Hon'ble Defence Minister Shri Rajnath Singh Ji"],
+    alt: ["माननीय रक्षा मंत्री श्री राजनाथ सिंह जी के साथ भेंट के दौरान अमरेंद्र सिंह 'पिन्टू'", "Amrendra Singh 'Pintu' during a meeting with Hon'ble Defence Minister Shri Rajnath Singh Ji"],
     title: ['माननीय रक्षा मंत्री श्री राजनाथ सिंह जी से भेंट', "Meeting with Hon'ble Defence Minister Shri Rajnath Singh Ji"],
     text: [
       'माननीय रक्षा मंत्री श्री राजनाथ सिंह जी से सौजन्य भेंट कर अमेठी क्षेत्र के विकास, जनहित से जुड़े विषयों एवं स्थानीय आवश्यकताओं पर सार्थक चर्चा की। इस दौरान क्षेत्र की जनता से जुड़े विभिन्न विषयों को प्रमुखता से रखते हुए उनके समाधान तथा विकास कार्यों को लेकर विचार-विमर्श किया। जनहित से जुड़े विषयों को प्रभावी ढंग से आगे बढ़ाने और क्षेत्र के सर्वांगीण विकास के लिए आवश्यक प्रयासों पर भी चर्चा हुई।',
@@ -281,7 +281,7 @@ export const MEETINGS: readonly MeetingItem[] = [
     img: '/assets/img/smriti-irani-meeting.jpg',
     width: 1024,
     height: 768,
-    alt: ["पूर्व केंद्रीय मंत्री श्रीमती स्मृति ईरानी जी को प्रभु श्री रामलला का चित्र भेंट करते हुए अमरेंद्र सिंह 'पिन्टू'", "Amarendra Singh 'Pintu' presenting a framed portrait of Prabhu Shri Ram Lalla to former Union Minister Smt. Smriti Irani Ji"],
+    alt: ["पूर्व केंद्रीय मंत्री श्रीमती स्मृति ईरानी जी को प्रभु श्री रामलला का चित्र भेंट करते हुए अमरेंद्र सिंह 'पिन्टू'", "Amrendra Singh 'Pintu' presenting a framed portrait of Prabhu Shri Ram Lalla to former Union Minister Smt. Smriti Irani Ji"],
     title: ['श्रीमती स्मृति ईरानी जी से भेंट एवं संवाद', 'Meeting and Dialogue with Smt. Smriti Irani Ji'],
     text: [
       'पूर्व केंद्रीय मंत्री एवं अमेठी की पूर्व सांसद श्रीमती स्मृति ईरानी जी से सौजन्य भेंट कर उन्हें मर्यादा पुरुषोत्तम प्रभु श्री रामलला का पावन चित्र भेंट किया। इस अवसर पर संगठनात्मक कार्यों, अमेठी क्षेत्र में जनसेवा से जुड़े अभियानों तथा क्षेत्रीय विकास को निरंतर आगे बढ़ाने के विषयों पर सार्थक संवाद हुआ।',
@@ -293,7 +293,7 @@ export const MEETINGS: readonly MeetingItem[] = [
     img: '/assets/img/dharampal-singh-meeting.jpg',
     width: 768,
     height: 1024,
-    alt: ["कैबिनेट मंत्री श्री धर्मपाल सिंह जी के साथ भेंट के दौरान अमरेंद्र सिंह 'पिन्टू'", "Amarendra Singh 'Pintu' during a meeting with Cabinet Minister Shri Dharampal Singh Ji"],
+    alt: ["कैबिनेट मंत्री श्री धर्मपाल सिंह जी के साथ भेंट के दौरान अमरेंद्र सिंह 'पिन्टू'", "Amrendra Singh 'Pintu' during a meeting with Cabinet Minister Shri Dharampal Singh Ji"],
     title: ['कैबिनेट मंत्री श्री धर्मपाल सिंह जी से सौजन्य भेंट', "Courtesy Meeting with Cabinet Minister Shri Dharampal Singh Ji"],
     text: [
       'कैबिनेट मंत्री माननीय श्री धर्मपाल सिंह जी से सौजन्य भेंट कर अमेठी क्षेत्र एवं जनहित से जुड़े विभिन्न विषयों पर चर्चा की। इस अवसर पर संगठनात्मक विषयों, क्षेत्र के विकास तथा जनता से जुड़े महत्वपूर्ण मुद्दों पर सार्थक संवाद हुआ। जनसेवा से जुड़े विषयों को प्रभावी रूप से आगे बढ़ाने तथा क्षेत्र की आवश्यकताओं को उचित मंच तक पहुँचाने को लेकर विचार-विमर्श किया गया।',
@@ -710,4 +710,4 @@ export const path = (lang: Lang | string, p: PageKey | 'meetings' | 'public-life
   return lang === 'hi' ? slug || '/' : `/en${slug}`;
 };
 export const otherLang = (lang: Lang | string): Lang => (lang === 'hi' ? 'en' : 'hi');
-export const NAME = (lang: Lang | string): string => (lang === 'hi' ? "अमरेंद्र सिंह 'पिन्टू'" : "Amarendra Singh 'Pintu'");
+export const NAME = (lang: Lang | string): string => (lang === 'hi' ? "अमरेंद्र सिंह 'पिन्टू'" : "Amrendra Singh 'Pintu'");

@@ -13,7 +13,7 @@ export default function HomeHeroSlider({ name, lang }: { name: string; lang: 'hi
   return (
     <section
       className="hero-banner"
-      aria-label="Amarendra Singh Pintu campaign banners"
+      aria-label="Amrendra Singh Pintu campaign banners"
     >
       <h1 className="sr-only">{name}</h1>
       <Swiper

@@ -17,7 +17,7 @@ const SLIDES: readonly GallerySlide[] = [
     id: 'gs1',
     mainImg: '/assets/img/dharampal-singh-meeting.jpg',
     mainAltHi: "कैबिनेट मंत्री श्री धर्मपाल सिंह जी के साथ भेंट में अमरेंद्र सिंह 'पिन्टू'",
-    mainAltEn: "Amarendra Singh 'Pintu' during a courtesy meeting with Cabinet Minister Shri Dharampal Singh Ji",
+    mainAltEn: "Amrendra Singh 'Pintu' during a courtesy meeting with Cabinet Minister Shri Dharampal Singh Ji",
     satellites: ['/assets/img/g/g01.jpg', '/assets/img/smriti-irani-meeting.jpg', '/assets/img/t/g05.jpg'],
     ribbon: ['/assets/img/g/g01.jpg', '/assets/img/smriti-irani-meeting.jpg', '/assets/img/t/g12.jpg'],
   },

@@ -36,7 +36,7 @@ export function localizePost(post: BlogPost, lang: Lang) {
     content: post.contentEn || post.content,
     category: CATEGORY_EN_MAP[post.category] || post.category,
     location: post.locationEn || post.location,
-    author: post.authorEn || (post.author === 'अमरेंद्र सिंह पिंटू जी' ? 'Amarendra Singh Pintu Ji' : post.author),
+    author: post.authorEn || (post.author === 'अमरेंद्र सिंह पिंटू जी' ? 'Amrendra Singh Pintu Ji' : post.author),
     quote: post.quoteEn || post.quote,
     tags: post.tagsEn && post.tagsEn.length > 0 ? post.tagsEn : post.tags,
     seoTitle: post.seoTitleEn || post.seoTitle,

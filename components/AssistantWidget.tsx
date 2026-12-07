@@ -14,11 +14,11 @@ export default function AssistantWidget({ lang }: { lang: Lang }) {
 
   const welcomeText = t(
     "नमस्ते! मैं अमरेंद्र सिंह 'पिन्टू' की वेबसाइट और जनसेवा से जुड़ी आधिकारिक जानकारी खोजने में आपकी मदद कर सकता हूँ।",
-    "Hello! I can help you explore Amarendra Singh 'Pintu's website and public information."
+    "Hello! I can help you explore Amrendra Singh 'Pintu's website and public information."
   );
 
   const suggestions = [
-    t("अमरेंद्र सिंह 'पिन्टू' के बारे में बताएं", "Tell me about Amarendra Singh 'Pintu'"),
+    t("अमरेंद्र सिंह 'पिन्टू' के बारे में बताएं", "Tell me about Amrendra Singh 'Pintu'"),
     t('जनसेवा और विकास कार्य देखें', 'Explore public service & seva work'),
     t('कार्यालय से संपर्क कैसे करें?', 'How can I contact the office?'),
   ];

@@ -67,7 +67,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
               <p className="about-hero-lead">
                 {t(
                   "अमरेन्द्र सिंह ‘पिंटू’ जनपद अमेठी के ग्राम रामगढ़ के निवासी हैं तथा जनसेवा, ग्राम विकास और संगठनात्मक कार्यों के माध्यम से क्षेत्र में सक्रिय हैं।",
-                  "Amarendra Singh 'Pintu' hails from Village Ramgarh in Amethi district and is active across the region through public service, village development and organisational work."
+                  "Amrendra Singh 'Pintu' hails from Village Ramgarh in Amethi district and is active across the region through public service, village development and organisational work."
                 )}
               </p>
               <p className="about-hero-loc">{t('ग्राम व पोस्ट रामगढ़, अमेठी, उत्तर प्रदेश', 'Ramgarh, Amethi, Uttar Pradesh')}</p>
@@ -90,7 +90,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
               <p>
                 {t(
                   "अमरेन्द्र सिंह ‘पिंटू’ का जन्म 03 सितम्बर 1975 को हुआ। उनके पिता स्व. श्री लाल बहादुर सिंह थे। वे अमेठी जनपद के ग्राम व पोस्ट रामगढ़ के स्थायी निवासी हैं तथा लखनऊ के गोमती नगर (विकास खण्ड) में भी उनका निवास है।",
-                  "Amarendra Singh 'Pintu' was born on 3 September 1975 to Late Shri Lal Bahadur Singh. He is a permanent resident of Village & Post Ramgarh, Amethi, and also resides at Vikas Khand, Gomti Nagar, Lucknow."
+                  "Amrendra Singh 'Pintu' was born on 3 September 1975 to Late Shri Lal Bahadur Singh. He is a permanent resident of Village & Post Ramgarh, Amethi, and also resides at Vikas Khand, Gomti Nagar, Lucknow."
                 )}
               </p>
               <p>
@@ -154,7 +154,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
             <p className="lead">
               {t(
                 'अमरेन्द्र सिंह ‘पिंटू’ भारतीय जनता पार्टी के संगठनात्मक अभियानों, सदस्यता विस्तार और जनप्रतिनिधित्व के माध्यम से अमेठी में सक्रिय हैं।',
-                "Amarendra Singh 'Pintu' is active in Amethi through Bharatiya Janata Party organisational campaigns, membership expansion and public representation."
+                "Amrendra Singh 'Pintu' is active in Amethi through Bharatiya Janata Party organisational campaigns, membership expansion and public representation."
               )}
             </p>
           </div>

@@ -428,7 +428,7 @@ export default function ECard({ lang }: { lang: Lang }) {
 
     const W = 1080;
     const H = 1350;
-    const LEADER = en ? "Amarendra Singh 'Pintu'" : "अमरेन्द्र सिंह 'पिंटू'";
+    const LEADER = en ? "Amrendra Singh 'Pintu'" : "अमरेन्द्र सिंह 'पिंटू'";
     const SUB = en ? 'Bharatiya Janata Party · 186 Assembly Amethi' : 'भारतीय जनता पार्टी · 186 विधानसभा अमेठी';
     const SITE = SITE_URL.replace('https://', '');
     const F_DISP = en ? 'Bodoni Moda, Georgia, serif' : 'Tiro Devanagari Hindi, Mukta, serif';
@@ -641,14 +641,14 @@ export default function ECard({ lang }: { lang: Lang }) {
       if (!b) return;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(b);
-      a.download = `amarendra-singh-pintu-${occ.id}.png`;
+      a.download = `amrendra-singh-pintu-${occ.id}.png`;
       a.click();
       setStatus(t('कार्ड डाउनलोड हो गया है।', 'Card downloaded.'));
     });
   };
 
   const share = (): void => {
-    const text = `${occ.heading[i]} — ${en ? "Amarendra Singh 'Pintu'" : "अमरेन्द्र सिंह 'पिंटू'"} (${SITE_URL.replace('https://', '')})`;
+    const text = `${occ.heading[i]} — ${en ? "Amrendra Singh 'Pintu'" : "अमरेन्द्र सिंह 'पिंटू'"} (${SITE_URL.replace('https://', '')})`;
     blob((b) => {
       if (!b) return;
       const file = new File([b], 'ecard.png', { type: 'image/png' });
