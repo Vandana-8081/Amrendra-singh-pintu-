@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { NAME, SITE_URL, path, type Lang } from '../../../../lib/site';
+import { NAME, path, type Lang } from '../../../../lib/site';
+import { META_SITE_URL } from '../../../../lib/meta';
 import { getPublicBlogBySlug } from '../../../../lib/blog-store';
 import { localizePost } from '../../../../lib/blog-i18n';
 import BlogContent from '../../../../components/blogs/BlogContent';
@@ -24,11 +25,11 @@ export async function generateMetadata({
   const loc = localizePost(post, lang);
   const title = loc.seoTitle || `${loc.title} | ${NAME(lang)}`;
   const description = loc.seoDescription || loc.excerpt;
-  const canonical = post.canonicalUrl || `${SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
-  const fullOg = `${SITE_URL}/icon.png`;
+  const canonical = post.canonicalUrl || `${META_SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
+  const fullOg = `${META_SITE_URL}/icon.png`;
 
-  const hiUrl = `${SITE_URL}${path('hi', 'blogs')}/${post.slug}`;
-  const enUrl = `${SITE_URL}${path('en', 'blogs')}/${post.slug}`;
+  const hiUrl = `${META_SITE_URL}${path('hi', 'blogs')}/${post.slug}`;
+  const enUrl = `${META_SITE_URL}${path('en', 'blogs')}/${post.slug}`;
 
   return {
     title,
@@ -72,7 +73,7 @@ export default async function BlogDetailPage({
 
   const { post, related } = data;
   const loc = localizePost(post, lang);
-  const shareUrl = `${SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
+  const shareUrl = `${META_SITE_URL}${path(lang, 'blogs')}/${post.slug}`;
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -80,7 +81,7 @@ export default async function BlogDetailPage({
         '@type': 'BlogPosting',
         headline: loc.title,
         description: loc.seoDescription || loc.excerpt,
-        image: post.featuredImage ? `${SITE_URL}${post.featuredImage}` : undefined,
+        image: post.featuredImage ? `${META_SITE_URL}${post.featuredImage}` : undefined,
         datePublished: post.publishedAt || post.createdAt,
         dateModified: post.updatedAt,
         author: {
@@ -92,8 +93,8 @@ export default async function BlogDetailPage({
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: `${SITE_URL}${path(lang, 'index')}` },
-          { '@type': 'ListItem', position: 2, name: hi ? 'विचार एवं ब्लॉग' : 'Blogs', item: `${SITE_URL}${path(lang, 'blogs')}` },
+          { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: `${META_SITE_URL}${path(lang, 'index')}` },
+          { '@type': 'ListItem', position: 2, name: hi ? 'विचार एवं ब्लॉग' : 'Blogs', item: `${META_SITE_URL}${path(lang, 'blogs')}` },
           { '@type': 'ListItem', position: 3, name: loc.title, item: shareUrl },
         ],
       },

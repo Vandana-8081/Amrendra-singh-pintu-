@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LANGS, NAME, SITE_URL, UPDATES, path, tr, type Lang } from '../../../../lib/site';
+import { LANGS, NAME, UPDATES, path, tr, type Lang } from '../../../../lib/site';
+import { META_SITE_URL } from '../../../../lib/meta';
 
 export const dynamicParams = false;
 
@@ -20,10 +21,10 @@ export async function generateMetadata({
   if (!item) return {};
   const title = `${tr(lang, item.title)} | ${NAME(lang)}`;
   const description = tr(lang, item.summary);
-  const url = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
-  const hiUrl = `${SITE_URL}${path('hi', 'updates')}/${item.slug}`;
-  const enUrl = `${SITE_URL}${path('en', 'updates')}/${item.slug}`;
-  const ogImg = `${SITE_URL}/icon.png`;
+  const url = `${META_SITE_URL}${path(lang, 'updates')}/${item.slug}`;
+  const hiUrl = `${META_SITE_URL}${path('hi', 'updates')}/${item.slug}`;
+  const enUrl = `${META_SITE_URL}${path('en', 'updates')}/${item.slug}`;
+  const ogImg = `${META_SITE_URL}/icon.png`;
   return {
     title,
     description,
@@ -67,7 +68,7 @@ export default async function UpdateDetailPage({
   const others = [1, 2, 3]
     .map((offset) => UPDATES[(curIdx + offset) % UPDATES.length])
     .filter((u) => u && u.slug !== item.slug);
-  const updateUrl = `${SITE_URL}${path(lang, 'updates')}/${item.slug}`;
+  const updateUrl = `${META_SITE_URL}${path(lang, 'updates')}/${item.slug}`;
   const newsArticleJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -75,7 +76,7 @@ export default async function UpdateDetailPage({
         '@type': 'NewsArticle',
         headline: tr(lang, item.title),
         description: tr(lang, item.summary),
-        image: [`${SITE_URL}${item.img}`],
+        image: [`${META_SITE_URL}${item.img}`],
         datePublished: item.dateISO,
         author: { '@type': 'Person', name: NAME(lang) },
         mainEntityOfPage: updateUrl,
@@ -83,8 +84,8 @@ export default async function UpdateDetailPage({
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t('होम', 'Home'), item: `${SITE_URL}${path(lang, 'index')}` },
-          { '@type': 'ListItem', position: 2, name: t('अपडेट्स', 'Updates'), item: `${SITE_URL}${path(lang, 'updates')}` },
+          { '@type': 'ListItem', position: 1, name: t('होम', 'Home'), item: `${META_SITE_URL}${path(lang, 'index')}` },
+          { '@type': 'ListItem', position: 2, name: t('अपडेट्स', 'Updates'), item: `${META_SITE_URL}${path(lang, 'updates')}` },
           { '@type': 'ListItem', position: 3, name: tr(lang, item.title), item: updateUrl },
         ],
       },

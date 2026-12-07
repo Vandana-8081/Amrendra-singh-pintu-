@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { NAME, SITE_URL, type Lang } from '../../../lib/site';
-import { customPageMeta } from '../../../lib/meta';
+import { NAME, type Lang } from '../../../lib/site';
+import { customPageMeta, META_SITE_URL } from '../../../lib/meta';
 import { MeetingsSection } from '../../../components/Blocks';
 import PageBanner from '../../../components/PageBanner';
 
@@ -8,8 +8,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang: rawLang } = await params;
   const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
   const hi = lang === 'hi';
-  const hiUrl = `${SITE_URL}/meetings`;
-  const enUrl = `${SITE_URL}/en/meetings`;
+  const hiUrl = `${META_SITE_URL}/meetings`;
+  const enUrl = `${META_SITE_URL}/en/meetings`;
   return customPageMeta({
     lang,
     title: hi ? `अमरेन्द्र सिंह पिन्टू भेंट एवं जनसंवाद | ${NAME(lang)}` : `Amrendra Singh Pintu Public Meetings & Dialogue | ${NAME(lang)}`,

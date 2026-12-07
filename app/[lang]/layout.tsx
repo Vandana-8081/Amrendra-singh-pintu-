@@ -6,15 +6,16 @@ import Footer from '../../components/Footer';
 import Behaviors from '../../components/Behaviors';
 import PageLoader from '../../components/PageLoader';
 import AssistantWidget from '../../components/AssistantWidget';
-import { LANGS, SITE_URL, EMAIL, FB, X, IG, type Lang } from '../../lib/site';
+import { LANGS, EMAIL, FB, X, IG, type Lang } from '../../lib/site';
+import { META_SITE_URL } from '../../lib/meta';
 
 export const dynamicParams = false;
 export function generateStaticParams(): Array<{ lang: Lang }> {
   return LANGS.map((lang) => ({ lang }));
 }
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  authors: [{ name: "अमरेंद्र सिंह 'पिन्टू' (Amarendra Singh Pintu)", url: SITE_URL }],
+  metadataBase: new URL(META_SITE_URL),
+  authors: [{ name: "अमरेंद्र सिंह 'पिन्टू' (Amarendra Singh Pintu)", url: META_SITE_URL }],
   creator: "Amarendra Singh 'Pintu'",
   publisher: "Amarendra Singh 'Pintu'",
   robots: {
@@ -29,7 +30,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': `${SITE_URL}/#person`,
+      '@id': `${META_SITE_URL}/#person`,
       name: "अमरेंद्र सिंह 'पिन्टू'",
       alternateName: ['Amarendra Singh Pintu', 'Amrendra Singh Pintu', 'अमरेंद्र सिंह पिंटू', 'Pintu Singh Amethi'],
       jobTitle: 'Politician & Social Worker',
@@ -46,18 +47,18 @@ const jsonLd = {
         },
       },
       knowsAbout: ['Public Service', 'Rural Development', 'Organisational Outreach', 'Amethi Assembly 186'],
-      url: SITE_URL,
-      image: `${SITE_URL}/assets/img/portrait-formal.jpg`,
+      url: META_SITE_URL,
+      image: `${META_SITE_URL}/assets/img/portrait-formal.jpg`,
       email: `mailto:${EMAIL}`,
       sameAs: [FB, X, IG],
     },
     {
       '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
+      '@id': `${META_SITE_URL}/#website`,
+      url: META_SITE_URL,
       name: "अमरेंद्र सिंह 'पिन्टू' | Amarendra Singh 'Pintu'",
       inLanguage: ['hi-IN', 'en-IN'],
-      publisher: { '@id': `${SITE_URL}/#person` },
+      publisher: { '@id': `${META_SITE_URL}/#person` },
     },
   ],
 };

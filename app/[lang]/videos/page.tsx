@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { NAME, SITE_URL, type Lang } from '../../../lib/site';
-import { customPageMeta } from '../../../lib/meta';
+import { NAME, type Lang } from '../../../lib/site';
+import { customPageMeta, META_SITE_URL } from '../../../lib/meta';
 import Videos from '../../../components/Videos';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang: rawLang } = await params;
   const lang: Lang = rawLang === 'en' ? 'en' : 'hi';
   const hi = lang === 'hi';
-  const hiUrl = `${SITE_URL}/videos`;
-  const enUrl = `${SITE_URL}/en/videos`;
+  const hiUrl = `${META_SITE_URL}/videos`;
+  const enUrl = `${META_SITE_URL}/en/videos`;
   return customPageMeta({
     lang,
     title: hi ? `वीडियो व कार्यक्रम झलकियाँ | ${NAME(lang)}` : `Videos & Public Service Highlights | ${NAME(lang)}`,

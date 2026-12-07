@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import { SITE_URL, TITLE, DESC, NAME, idx, path, type Lang, type PageKey } from './site';
 
+const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const META_SITE_URL = vercelProductionHost
+  ? `https://${vercelProductionHost.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+  : SITE_URL;
+
 const PAGE_KEYWORDS: Record<PageKey, Record<Lang, readonly string[]>> = {
   index: {
     hi: ['अमरेन्द्र सिंह पिन्टू', 'अमेठी भाजपा नेता', 'अमेठी विधानसभा 186', 'जनसेवा अमेठी', 'Amrendra Singh Pintu Amethi', 'Amethi BJP Leader'],
@@ -52,9 +57,9 @@ export function pageMeta(lang: Lang, p: PageKey): Metadata {
   const i = idx(lang);
   const title = `${TITLE[p][i]} | ${NAME(lang)}`;
   const description = DESC[p][i];
-  const url = SITE_URL + path(lang, p === 'index' ? 'index' : p);
-  const hiUrl = SITE_URL + path('hi', p);
-  const enUrl = SITE_URL + path('en', p);
+  const url = META_SITE_URL + path(lang, p === 'index' ? 'index' : p);
+  const hiUrl = META_SITE_URL + path('hi', p);
+  const enUrl = META_SITE_URL + path('en', p);
   return customPageMeta({
     lang,
     title,
@@ -74,7 +79,7 @@ export function customPageMeta({
   hiUrl,
   enUrl,
   keywords,
-  ogImage = `${SITE_URL}/icon.png`,
+  ogImage = `${META_SITE_URL}/icon.png`,
 }: {
   lang: Lang;
   title: string;
